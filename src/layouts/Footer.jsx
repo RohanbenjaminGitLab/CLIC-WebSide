@@ -67,7 +67,7 @@ export default function Footer() {
   const socialIcons = [
     {
       label: 'Facebook',
-      color: 'hover:bg-[#1877F2] hover:text-white',
+      color: 'hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2]',
       href: 'https://www.facebook.com/share/1M8Gy6r3mX/',
       renderIcon: () => (
         <svg className="w-4 h-4 pointer-events-none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -77,7 +77,7 @@ export default function Footer() {
     },
     {
       label: 'WhatsApp',
-      color: 'hover:bg-[#25D366] hover:text-white',
+      color: 'hover:bg-[#25D366] hover:text-white hover:border-[#25D366]',
       href: 'https://wa.me/94777635657',
       renderIcon: () => (
         <svg className="w-4 h-4 pointer-events-none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor">
@@ -87,7 +87,7 @@ export default function Footer() {
     },
     {
       label: 'Instagram',
-      color: 'hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:text-white',
+      color: 'hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:text-white hover:border-transparent',
       href: 'https://www.instagram.com/cliccampus/',
       renderIcon: () => (
         <svg className="w-4 h-4 pointer-events-none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -99,7 +99,7 @@ export default function Footer() {
     },
     {
       label: 'YouTube',
-      color: 'hover:bg-[#FF0000] hover:text-white',
+      color: 'hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000]',
       href: 'https://www.youtube.com/@ClicCampus',
       renderIcon: () => (
         <svg className="w-4 h-4 pointer-events-none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor">
@@ -109,7 +109,7 @@ export default function Footer() {
     },
     {
       label: 'TikTok',
-      color: 'hover:bg-black hover:text-white',
+      color: 'hover:bg-black hover:text-white hover:border-black',
       href: 'https://www.tiktok.com/@cliccampus',
       renderIcon: () => (
         <svg className="w-4 h-4 pointer-events-none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor">
@@ -119,7 +119,7 @@ export default function Footer() {
     },
     {
       label: 'LinkedIn',
-      color: 'hover:bg-[#0A66C2] hover:text-white',
+      color: 'hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]',
       href: 'https://www.linkedin.com/company/clic-campus/',
       renderIcon: () => (
         <svg className="w-4 h-4 pointer-events-none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -131,7 +131,7 @@ export default function Footer() {
     },
     {
       label: 'Twitter',
-      color: 'hover:bg-[#1DA1F2] hover:text-white',
+      color: 'hover:bg-[#1DA1F2] hover:text-white hover:border-[#1DA1F2]',
       href: 'https://x.com/cliccampus',
       renderIcon: () => (
         <svg className="w-4 h-4 pointer-events-none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -141,41 +141,44 @@ export default function Footer() {
     }
   ];
 
-
   return (
-    <footer className="bg-slate-900 text-slate-350 border-t border-slate-800 transition-colors pt-12 sm:pt-16 pb-8 relative z-10">
+    <footer className="relative z-10 bg-gradient-to-b from-[#080d1e] via-[#060912] to-black text-slate-350 border-t border-slate-800/80 transition-colors pt-16 sm:pt-20 pb-8 overflow-hidden">
+      {/* Ambient background glow */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand-900/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 right-10 w-80 h-80 bg-brand-600/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+
       {/* Primary Footer Grid */}
-      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 mb-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
+      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-12">
 
           {/* Brand Info Column */}
           <div className="lg:col-span-2 space-y-6">
-            <Link to="/" className="flex items-center gap-2 group w-max">
-              <div className="bg-brand text-white p-2.5 rounded-xl shadow-lg shadow-brand/10 group-hover:scale-105 transition-transform duration-300">
+            <Link to="/" className="flex items-center gap-3 group w-max">
+              <div className="bg-gradient-to-br from-brand via-brand-800 to-brand-950 text-white p-3 rounded-2xl shadow-lg shadow-brand/25 group-hover:scale-105 group-hover:shadow-brand/40 transition-all duration-300 border border-brand-500/20">
                 <GraduationCap className="h-6 w-6" />
               </div>
               <div>
-                <span className="text-xl font-bold tracking-tight text-white">
-                  CLIC <span className="text-brand-300">CAMPUS</span>
+                <span className="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-brand-300 transition-colors">
+                  CLIC <span className="text-gradient-brand">CAMPUS</span>
                 </span>
                 <p className="text-[10px] text-slate-400 font-semibold tracking-widest uppercase -mt-0.5">
                   Future Academic Hub
                 </p>
               </div>
             </Link>
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-sm text-slate-400 max-w-sm leading-relaxed font-light">
               Empowering leaders, inventors, and digital architects of tomorrow. Join CLIC Campus to explore advanced, globally-recognized courses designed for real-world excellence.
             </p>
 
             {/* Social Grid */}
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               {socialIcons.map(({ renderIcon, href, label, color }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-9 h-9 flex items-center justify-center bg-slate-800 text-slate-300 hover:text-white rounded-xl transition-all duration-300 hover:scale-110 shadow-sm touch-manipulation cursor-pointer ${color}`}
+                  className={`w-10 h-10 flex items-center justify-center bg-slate-900/80 border border-slate-800/80 text-slate-300 rounded-xl transition-all duration-300 hover:scale-110 shadow-sm hover:shadow-lg touch-manipulation cursor-pointer ${color}`}
                   aria-label={label}
                   title={label}
                 >
@@ -190,7 +193,8 @@ export default function Footer() {
             const group = footerLinks[key];
             return (
               <div key={key} className="space-y-4">
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand" />
                   {group.title}
                 </h3>
                 <ul className="space-y-2.5 text-sm">
@@ -198,10 +202,10 @@ export default function Footer() {
                     <li key={item.name}>
                       <Link
                         to={item.path}
-                        className="hover:text-brand-300 flex items-center gap-0.5 group/link transition-colors"
+                        className="text-slate-400 hover:text-white flex items-center gap-1 group/link transition-colors duration-200"
                       >
-                        {item.name}
-                        <ArrowUpRight className="h-3 w-3 opacity-0 -translate-y-0.5 group-hover/link:opacity-100 transition-all duration-200" />
+                        <span className="group-hover/link:translate-x-1 transition-transform duration-200">{item.name}</span>
+                        <ArrowUpRight className="h-3 w-3 opacity-0 -translate-y-0.5 group-hover/link:opacity-100 group-hover/link:text-brand-300 transition-all duration-200" />
                       </Link>
                     </li>
                   ))}
@@ -213,83 +217,100 @@ export default function Footer() {
       </div>
 
       {/* Newsletter Block & Location Details */}
-      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 border-y border-slate-800/80 py-8 sm:py-10 my-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-center">
+      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 mb-10">
+        <div className="rounded-3xl bg-slate-900/60 backdrop-blur-xl border border-slate-800/90 p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-72 h-72 bg-brand/10 rounded-full blur-3xl pointer-events-none" />
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-center relative z-10">
 
-          {/* Newsletter Text */}
-          <div className="lg:col-span-1 space-y-1">
-            <h4 className="text-base font-bold text-white">Subscribe to our newsletter</h4>
-            <p className="text-xs text-slate-400">Get the latest course releases, campus events and scholarship news.</p>
-          </div>
+            {/* Newsletter Text */}
+            <div className="lg:col-span-1 space-y-2">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-brand-300 bg-brand/10 border border-brand/20 px-3 py-1 rounded-full inline-block">
+                Stay Updated
+              </span>
+              <h4 className="text-lg sm:text-xl font-bold text-white">Subscribe to our newsletter</h4>
+              <p className="text-xs sm:text-sm text-slate-400 font-light leading-relaxed">
+                Get the latest course releases, campus events and scholarship news.
+              </p>
+            </div>
 
-          {/* Subscription Form */}
-          <div className="lg:col-span-1">
-            <form onSubmit={handleSubscribe} className="relative group">
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-slate-800 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand transition-colors pr-12"
-              />
-              <button
-                type="submit"
-                className="absolute right-1.5 top-1.5 bottom-1.5 bg-brand hover:bg-brand-950 text-white px-3.5 rounded-lg transition-colors flex items-center justify-center"
-                aria-label="Subscribe"
-              >
-                <Send className="h-4 w-4" />
-              </button>
-            </form>
-            <AnimatePresence>
-              {error && (
-                <motion.p
-                  initial={{ opacity: 0, y: -5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -5 }}
-                  className="text-xs text-red-400 mt-2 font-medium"
+            {/* Subscription Form */}
+            <div className="lg:col-span-1">
+              <form onSubmit={handleSubscribe} className="relative group">
+                <input
+                  type="email"
+                  placeholder="Enter your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-slate-950/80 border border-slate-700/80 rounded-2xl px-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all pr-14"
+                />
+                <button
+                  type="submit"
+                  className="absolute right-1.5 top-1.5 bottom-1.5 bg-gradient-to-r from-brand to-brand-800 hover:from-brand-800 hover:to-brand-950 text-white px-4 rounded-xl transition-all duration-300 flex items-center justify-center shadow-md shadow-brand/20 hover:scale-105 active:scale-95 cursor-pointer"
+                  aria-label="Subscribe"
                 >
-                  {error}
-                </motion.p>
-              )}
-              {subscribed && (
-                <motion.p
-                  initial={{ opacity: 0, y: -5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -5 }}
-                  className="text-xs text-brand-300 mt-2 font-medium"
-                >
-                  Thank you! You have subscribed successfully.
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </div>
+                  <Send className="h-4 w-4" />
+                </button>
+              </form>
+              <AnimatePresence>
+                {error && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -5 }}
+                    className="text-xs text-rose-400 mt-2 font-medium"
+                  >
+                    {error}
+                  </motion.p>
+                )}
+                {subscribed && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -5 }}
+                    className="text-xs text-emerald-400 mt-2 font-medium"
+                  >
+                    Thank you! You have subscribed successfully.
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
 
-          {/* Quick Contact Block */}
-          <div className="lg:col-span-1 flex flex-col md:flex-row lg:flex-col gap-3.5 text-xs lg:items-end md:justify-between text-slate-400">
-            <div className="flex items-center gap-2">
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=7.2157778,81.8491944"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm hover:text-brand-300 transition-colors"
-              >
-                <MapPin className="h-4 w-4 text-brand-300 shrink-0" />
-                <span>CLIC Campus, Sagama Road, Akkaripattu</span>
-              </a>
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-brand-300 shrink-0" />
-              <a href="tel:+94777635657" className="hover:text-white transition-colors">+94 77 763 5657 (Campus Hotline)</a>
-            </div>
-            <div className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-brand-300 shrink-0" />
-              <a href="mailto:cliccampusinfo@gmail.com" className="hover:text-white transition-colors">cliccampusinfo@gmail.com</a>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg className="h-4 w-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-              </svg>
-              <a href="https://wa.me/94777635657" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">+94 77 763 5657 (WhatsApp)</a>
+            {/* Quick Contact Block */}
+            <div className="lg:col-span-1 flex flex-col gap-3 text-xs text-slate-400 lg:items-end md:justify-between">
+              <div className="flex items-center gap-2.5">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=7.2157778,81.8491944"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors group/loc"
+                >
+                  <div className="p-1.5 rounded-lg bg-brand/10 border border-brand/20 text-brand-300 shrink-0 group-hover/loc:bg-brand group-hover/loc:text-white transition-colors">
+                    <MapPin className="h-3.5 w-3.5" />
+                  </div>
+                  <span className="truncate max-w-[240px]">CLIC Campus, Sagama Road, Akkaripattu</span>
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="p-1.5 rounded-lg bg-brand/10 border border-brand/20 text-brand-300 shrink-0">
+                  <Phone className="h-3.5 w-3.5" />
+                </div>
+                <a href="tel:+94777635657" className="hover:text-white transition-colors font-medium">+94 77 763 5657 (Campus Hotline)</a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="p-1.5 rounded-lg bg-brand/10 border border-brand/20 text-brand-300 shrink-0">
+                  <Mail className="h-3.5 w-3.5" />
+                </div>
+                <a href="mailto:cliccampusinfo@gmail.com" className="hover:text-white transition-colors font-medium">cliccampusinfo@gmail.com</a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+                  <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  </svg>
+                </div>
+                <a href="https://wa.me/94777635657" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors font-medium">+94 77 763 5657 (WhatsApp)</a>
+              </div>
             </div>
           </div>
         </div>

@@ -106,45 +106,65 @@ export default function Contact() {
   };
 
   return (
-    <div className="w-full flex-grow pt-20 sm:pt-24 bg-white dark:bg-slate-950 transition-colors">
+    <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#060912] transition-colors relative overflow-hidden">
+      {/* Ambient background decoration */}
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-brand-900/10 dark:bg-brand-950/20 blur-[130px] rounded-full pointer-events-none -z-10" />
+
       <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-10 sm:py-14">
 
         {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <span className="text-brand dark:text-brand-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand/5 dark:bg-brand/10 border border-brand/10 px-4 py-1.5 rounded-full inline-block">
-            Admissions & Student Advisory
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Connect with <span className="text-brand dark:text-brand-300">CLIC Campus</span>
-          </h1>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <span className="section-badge inline-flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-brand dark:text-brand-300" />
+              Admissions & Student Advisory
+            </span>
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]"
+          >
+            Connect with <span className="text-gradient-brand">CLIC Campus</span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-sm sm:text-base md:text-lg text-slate-500 dark:text-slate-400 font-light leading-relaxed max-w-2xl mx-auto"
+          >
             Have questions regarding course modules, diploma certificates, tuition fees, or batch schedules? Submit the admissions inquiry form below or reach out directly to our student advisory desk in Akkaripattu.
-          </p>
+          </motion.p>
         </div>
 
         {/* 1. Main Form & Info Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 mb-20 items-start">
 
           {/* Inquiry Form (Columns 1-7) */}
-          <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-xs space-y-6">
+          <div className="lg:col-span-7 card-premium p-6 sm:p-10 rounded-3xl space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                   Academic Inquiry & Registration Form
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                   Our student counselors will respond with complete syllabus details within 24 hours.
                 </p>
               </div>
               <Sparkles className="h-5 w-5 text-brand dark:text-brand-300 shrink-0 hidden sm:block" />
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5">
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Full Name */}
-                <div className="space-y-1">
-                  <label htmlFor="name-input" className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                <div className="space-y-1.5">
+                  <label htmlFor="name-input" className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider block">
                     Full Name <span className="text-brand">*</span>
                   </label>
                   <input
@@ -155,13 +175,13 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="e.g. S. Mohammad"
-                    className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand text-sm"
+                    className="input-premium w-full"
                   />
                 </div>
 
                 {/* Email Address */}
-                <div className="space-y-1">
-                  <label htmlFor="email-input" className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                <div className="space-y-1.5">
+                  <label htmlFor="email-input" className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider block">
                     Email Address <span className="text-brand">*</span>
                   </label>
                   <input
@@ -172,15 +192,15 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="e.g. student@gmail.com"
-                    className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand text-sm"
+                    className="input-premium w-full"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Phone Number */}
-                <div className="space-y-1">
-                  <label htmlFor="phone-input" className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                <div className="space-y-1.5">
+                  <label htmlFor="phone-input" className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider block">
                     Contact / Mobile No. <span className="text-brand">*</span>
                   </label>
                   <input
@@ -191,13 +211,13 @@ export default function Contact() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="e.g. 077 123 4567"
-                    className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand text-sm"
+                    className="input-premium w-full"
                   />
                 </div>
 
                 {/* Preferred Study Mode */}
-                <div className="space-y-1">
-                  <label htmlFor="mode-select" className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                <div className="space-y-1.5">
+                  <label htmlFor="mode-select" className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider block">
                     Preferred Batch Mode
                   </label>
                   <select
@@ -205,7 +225,7 @@ export default function Contact() {
                     name="mode"
                     value={formData.mode}
                     onChange={handleChange}
-                    className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand text-sm cursor-pointer"
+                    className="input-premium w-full cursor-pointer"
                   >
                     <option value="Full-time & Part-time">Full-time (Weekday Morning/Afternoon)</option>
                     <option value="Part-time (Evening)">Part-time (Evening Batches)</option>
@@ -215,8 +235,8 @@ export default function Contact() {
               </div>
 
               {/* Course Interest */}
-              <div className="space-y-1">
-                <label htmlFor="course-select" className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+              <div className="space-y-1.5">
+                <label htmlFor="course-select" className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider block">
                   Program or Combo Offer of Interest <span className="text-brand">*</span>
                 </label>
                 <select
@@ -224,9 +244,8 @@ export default function Contact() {
                   name="course"
                   value={formData.course}
                   onChange={handleChange}
-                  className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand text-sm cursor-pointer"
+                  className="input-premium w-full cursor-pointer"
                 >
-                  {/* If the current course is not in COURSES_LIST, append it at the top */}
                   {!COURSES_LIST.includes(formData.course) && formData.course && (
                     <option value={formData.course}>{formData.course}</option>
                   )}
@@ -239,8 +258,8 @@ export default function Contact() {
               </div>
 
               {/* Message */}
-              <div className="space-y-1">
-                <label htmlFor="message-input" className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+              <div className="space-y-1.5">
+                <label htmlFor="message-input" className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider block">
                   Inquiry Message or Questions <span className="text-brand">*</span>
                 </label>
                 <textarea
@@ -251,7 +270,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell us about your educational background, timing preferences, or specific questions about the course modules..."
-                  className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand text-sm leading-relaxed"
+                  className="input-premium w-full leading-relaxed"
                 />
               </div>
 
@@ -259,7 +278,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-brand hover:bg-brand-800 active:bg-brand-950 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white font-bold py-4 rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 text-sm"
+                className="btn-primary w-full py-4 text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -281,14 +300,14 @@ export default function Contact() {
           </div>
 
           {/* Quick Contact Info Cards (Columns 8-12) */}
-          <div className="lg:col-span-5 space-y-5">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+          <div className="lg:col-span-5 space-y-4">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
               Direct Contact & Advisory Channels
             </h3>
 
             {/* Campus Address Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 rounded-2xl flex gap-4 shadow-xs">
-              <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-3 rounded-xl h-11 w-11 flex items-center justify-center shrink-0">
+            <div className="card-premium p-5 rounded-2xl flex gap-4 shadow-sm group">
+              <div className="bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 p-3 rounded-xl h-12 w-12 flex items-center justify-center shrink-0 border border-brand/20 group-hover:scale-110 transition-transform">
                 <MapPin className="h-5 w-5" />
               </div>
               <div className="space-y-1">
@@ -309,8 +328,8 @@ export default function Contact() {
             </div>
 
             {/* Support Email Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 rounded-2xl flex gap-4 shadow-xs relative group">
-              <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-3 rounded-xl h-11 w-11 flex items-center justify-center shrink-0">
+            <div className="card-premium p-5 rounded-2xl flex gap-4 shadow-sm relative group">
+              <div className="bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 p-3 rounded-xl h-12 w-12 flex items-center justify-center shrink-0 border border-brand/20 group-hover:scale-110 transition-transform">
                 <Mail className="h-5 w-5" />
               </div>
               <div className="space-y-1 flex-1 min-w-0 pr-10">
@@ -322,7 +341,7 @@ export default function Contact() {
               </div>
               <button
                 onClick={() => handleCopy('cliccampusinfo@gmail.com', 'email')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 bg-slate-100 dark:bg-slate-800 p-2 rounded-lg text-slate-500 hover:text-brand transition-colors shrink-0"
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-slate-100 dark:bg-slate-800 p-2 rounded-xl text-slate-500 hover:text-brand transition-colors shrink-0 cursor-pointer"
                 aria-label="Copy Email Address"
                 title="Copy Email"
               >
@@ -331,8 +350,8 @@ export default function Contact() {
             </div>
 
             {/* Hotline Phone Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 rounded-2xl flex gap-4 shadow-xs relative group">
-              <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-3 rounded-xl h-11 w-11 flex items-center justify-center shrink-0">
+            <div className="card-premium p-5 rounded-2xl flex gap-4 shadow-sm relative group">
+              <div className="bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 p-3 rounded-xl h-12 w-12 flex items-center justify-center shrink-0 border border-brand/20 group-hover:scale-110 transition-transform">
                 <Phone className="h-5 w-5" />
               </div>
               <div className="space-y-1 flex-1 min-w-0 pr-10">
@@ -347,7 +366,7 @@ export default function Contact() {
               </div>
               <button
                 onClick={() => handleCopy('0777635657', 'phone')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 bg-slate-100 dark:bg-slate-800 p-2 rounded-lg text-slate-500 hover:text-brand transition-colors shrink-0"
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-slate-100 dark:bg-slate-800 p-2 rounded-xl text-slate-500 hover:text-brand transition-colors shrink-0 cursor-pointer"
                 aria-label="Copy Phone Number"
                 title="Copy Hotline"
               >
@@ -360,7 +379,7 @@ export default function Contact() {
               href="https://wa.me/94777635657?text=Hello%20CLIC%20Campus%2C%20I%20would%20like%20to%20inquire%20about%20course%20admissions."
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-500 hover:bg-emerald-600 text-white p-5 rounded-2xl flex items-center justify-between shadow-md transition-all group"
+              className="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 text-white p-5 rounded-2xl flex items-center justify-between shadow-lg shadow-emerald-600/20 transition-all duration-300 group hover:scale-[1.02]"
             >
               <div className="flex items-center gap-3.5">
                 <div className="p-2.5 rounded-xl bg-white/20">
@@ -375,8 +394,8 @@ export default function Contact() {
             </a>
 
             {/* Working Hours Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 rounded-2xl flex gap-4 shadow-xs">
-              <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-3 rounded-xl h-11 w-11 flex items-center justify-center shrink-0">
+            <div className="card-premium p-5 rounded-2xl flex gap-4 shadow-sm group">
+              <div className="bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 p-3 rounded-xl h-12 w-12 flex items-center justify-center shrink-0 border border-brand/20 group-hover:scale-110 transition-transform">
                 <Clock className="h-5 w-5" />
               </div>
               <div className="space-y-1">
@@ -397,7 +416,7 @@ export default function Contact() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <MapPin className="h-5 w-5 text-brand dark:text-brand-300" />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Campus Location Map</h3>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">Campus Location Map</h3>
             </div>
             <a
               href="https://www.google.com/maps/search/?api=1&query=7.2157778,81.8491944"
@@ -409,7 +428,7 @@ export default function Contact() {
             </a>
           </div>
           
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-2 sm:p-3 rounded-3xl shadow-xs overflow-hidden h-[280px] sm:h-[350px] md:h-[420px]">
+          <div className="card-premium p-2 sm:p-3 rounded-3xl shadow-sm overflow-hidden h-[300px] sm:h-[380px] md:h-[450px]">
             <iframe
               title="CLIC Campus Location — Akkaraipattu"
               src="https://maps.google.com/maps?q=Akkaraipattu+Pradesa+Sabha+Market+Complex+Sagama+Road+Sri+Lanka&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -430,7 +449,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 50, x: '-50%' }}
             animate={{ opacity: 1, y: 0, x: '-50%' }}
             exit={{ opacity: 0, y: 50, x: '-50%' }}
-            className="fixed bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 rounded-2xl w-[calc(100vw-2rem)] max-w-sm"
+            className="fixed bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 rounded-2xl w-[calc(100vw-2rem)] max-w-sm"
           >
             {toast.success ? (
               <CheckCircle className="h-6 w-6 text-emerald-500 shrink-0" />

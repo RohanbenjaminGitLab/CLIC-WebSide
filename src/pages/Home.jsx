@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useInView, useMotionValue, useSpring } from 'framer-motion';
 import {
   ArrowRight,
   ArrowLeft,
@@ -19,12 +19,78 @@ import {
 } from 'lucide-react';
 import { courses, schoolsData } from '../data/coursesData';
 
+// Animated counter hook
+function useCounter(target, duration = 2000) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (!inView) return;
+    let start = 0;
+    const end = parseInt(target.replace(/\D/g, ''));
+    if (isNaN(end)) { setCount(target); return; }
+    const step = Math.ceil(end / (duration / 16));
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= end) {
+        setCount(target);
+        clearInterval(timer);
+      } else {
+        setCount(start + (target.includes('+') ? '+' : target.includes('%') ? '%' : ''));
+      }
+    }, 16);
+    return () => clearInterval(timer);
+  }, [inView, target, duration]);
+
+  return { count, ref };
+}
+
+// Section animation wrapper
+function FadeInSection({ children, delay = 0, className = '' }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-60px' });
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 28 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay, ease: [0.4, 0, 0.2, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+// Stat card with counter
+function StatCard({ stat, idx }) {
+  const { count, ref } = useCounter(stat.value);
+  return (
+    <div
+      ref={ref}
+      className={`text-center space-y-2 px-2 py-1 ${
+        idx < 3 ? 'lg:border-r lg:border-slate-100 dark:lg:border-slate-800/60' : ''
+      }`}
+    >
+      <span className="text-3xl sm:text-4xl xl:text-5xl font-black text-brand dark:text-brand-300 block tracking-tight">
+        {count || stat.value}
+      </span>
+      <h3 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider">
+        {stat.label}
+      </h3>
+      <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
+        {stat.desc}
+      </p>
+    </div>
+  );
+}
+
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [heroSearch, setHeroSearch] = useState('');
   const navigate = useNavigate();
 
-  // Verified Institutional Strengths & Metrics
   const stats = [
     { value: '16+', label: 'Successful Batches', desc: 'Guiding students to meet the demands of the Job Market' },
     { value: '6+', label: 'Specialized Diplomas', desc: 'IT, Web & Gripic Design,English & Other Languages' },
@@ -32,7 +98,6 @@ export default function Home() {
     { value: '100%', label: 'Hands-on Lab Training', desc: 'Practical computing & multimedia lab' },
   ];
 
-  // Core Educational Benefits
   const benefits = [
     {
       title: 'State-of-the-Art Computer Lab',
@@ -56,7 +121,6 @@ export default function Home() {
     }
   ];
 
-  // Authentic Student Testimonials
   const testimonials = [
     {
       name: 'M. Rimzan',
@@ -78,7 +142,6 @@ export default function Home() {
     }
   ];
 
-  // Campus Highlights & News
   const campusHighlights = [
     {
       id: 'highlight-01',
@@ -106,13 +169,8 @@ export default function Home() {
     }
   ];
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % testimonials.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -133,33 +191,48 @@ export default function Home() {
   return (
     <div className="w-full flex-grow pt-14 sm:pt-16">
 
-      {/* ── 1. Hero Section With Live Course Discovery ── */}
-      <section className="relative min-h-[640px] lg:min-h-[720px] w-full flex items-center justify-center overflow-hidden bg-slate-950">
+      {/* ══════════════════════════════════════════════════════
+          1. PREMIUM HERO SECTION
+      ══════════════════════════════════════════════════════ */}
+      <section className="relative min-h-[660px] lg:min-h-[740px] w-full flex items-center justify-center overflow-hidden bg-[#06091a]">
 
-        {/* High-Performance Hero Background Image */}
+        {/* Background Image */}
         <img
           src="/CLIClogo.webp"
           alt="CLIC Campus Building and Academic Facility"
           fetchPriority="high"
           loading="eager"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover scale-105 pointer-events-none select-none opacity-45"
+          className="absolute inset-0 w-full h-full object-cover scale-105 pointer-events-none select-none opacity-30"
         />
 
-        {/* Gradient overlays tailored with CLIC's signature plum & deep slate tones */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-brand-950/70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60" />
+        {/* Gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06091a]/98 via-[#06091a]/80 to-brand-950/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#06091a] via-transparent to-[#06091a]/50" />
 
-        {/* Hero Main Content */}
+        {/* Animated ambient blobs */}
+        <div className="absolute top-20 right-20 w-96 h-96 rounded-full bg-brand-800/15 blur-5xl pointer-events-none animate-blob" />
+        <div className="absolute bottom-10 left-10 w-80 h-80 rounded-full bg-brand-600/10 blur-5xl pointer-events-none animate-blob animation-delay-4000" />
+
+        {/* Grid overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)',
+            backgroundSize: '50px 50px'
+          }}
+        />
+
+        {/* Hero Content */}
         <div className="relative z-10 max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-16 sm:py-24 w-full">
-          <div className="max-w-3xl space-y-6 sm:space-y-7 text-center sm:text-left">
+          <div className="max-w-3xl space-y-7 text-center sm:text-left">
 
-            {/* Credible Status Pill */}
+            {/* Status pill */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 15, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 bg-brand/25 backdrop-blur-md border border-brand-400/30 px-4 py-1.5 rounded-full text-brand-200 text-xs sm:text-sm font-semibold tracking-wide w-fit mx-auto sm:mx-0 shadow-sm"
+              className="inline-flex items-center gap-2 bg-brand/20 backdrop-blur-md border border-brand-400/25 px-4 py-1.5 rounded-full text-brand-200 text-xs sm:text-sm font-semibold tracking-wide w-fit mx-auto sm:mx-0"
             >
               <GraduationCap className="h-4 w-4 text-brand-300" />
               <span>Admissions Open for 2026 Academic Intake</span>
@@ -169,7 +242,7 @@ export default function Home() {
             <motion.h1
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
               className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight font-sans"
             >
               Empowering Minds, <br />
@@ -188,7 +261,7 @@ export default function Home() {
               Welcome to CLIC Campus — Akkaripattu's premier academic center for industry-aligned professional diplomas in Information Technology, English Communication, Graphic Design, Web Technologies, and Office Administration.
             </motion.p>
 
-            {/* Live Course Search Bar (Educational Website Pattern) */}
+            {/* Live Course Search */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -209,16 +282,18 @@ export default function Home() {
                     className="w-full bg-transparent text-slate-900 dark:text-white placeholder-slate-400 text-sm outline-none font-medium"
                   />
                 </div>
-                <button
+                <motion.button
                   type="submit"
-                  className="w-full sm:w-auto bg-brand hover:bg-brand-800 text-white font-bold px-6 py-3.5 rounded-xl sm:rounded-2xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 text-xs sm:text-sm shrink-0"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="w-full sm:w-auto bg-gradient-to-br from-brand to-brand-800 hover:from-brand-700 hover:to-brand-900 text-white font-bold px-6 py-3.5 rounded-xl sm:rounded-2xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 text-xs sm:text-sm shrink-0"
                 >
                   <span>Search Courses</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
+                </motion.button>
               </form>
 
-              {/* Quick Filter Tags below search */}
+              {/* Quick Filter Tags */}
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-3 text-xs text-slate-400">
                 <span className="font-semibold text-slate-300">Popular:</span>
                 {[
@@ -228,8 +303,10 @@ export default function Home() {
                   { name: 'Web Designing', dept: 'Web Designing' },
                   { name: 'Smart Combo Offers', dept: 'Combo' }
                 ].map((item) => (
-                  <button
+                  <motion.button
                     key={item.name}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => {
                       if (item.dept === 'Combo') {
                         navigate('/courses#course-offers');
@@ -240,76 +317,77 @@ export default function Home() {
                     className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-brand/30 border border-white/10 hover:border-brand/40 text-slate-300 hover:text-white transition-all text-[11px] font-medium"
                   >
                     {item.name}
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </motion.div>
 
-            {/* CTAs */}
+            {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex flex-col sm:flex-row items-center gap-3.5 pt-2"
             >
-              <Link
-                to="/courses"
-                className="w-full sm:w-auto bg-brand hover:bg-brand-800 active:bg-brand-950 text-white text-center font-bold px-7 py-3.5 rounded-2xl shadow-lg hover:shadow-brand/20 transition-all duration-200 flex items-center justify-center gap-2 text-sm group"
-              >
-                <span>Browse All Courses</span>
-                <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto bg-slate-900/70 hover:bg-slate-800/80 text-white text-center font-semibold px-7 py-3.5 rounded-2xl border border-slate-700/60 backdrop-blur-md transition-all duration-200 text-sm flex items-center justify-center gap-2"
-              >
-                <span>Admissions Inquiry</span>
-              </Link>
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  to="/courses"
+                  className="relative overflow-hidden w-full sm:w-auto bg-gradient-to-br from-brand to-brand-800 hover:from-brand-700 hover:to-brand-900 text-white text-center font-bold px-7 py-3.5 rounded-2xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm group"
+                  style={{ boxShadow: '0 6px 24px -4px rgba(101, 22, 49, 0.45)' }}
+                >
+                  <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                  <span className="relative">Browse All Courses</span>
+                  <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform relative" />
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  to="/contact"
+                  className="w-full sm:w-auto bg-white/8 hover:bg-white/14 text-white text-center font-semibold px-7 py-3.5 rounded-2xl border border-white/15 hover:border-white/30 backdrop-blur-md transition-all duration-300 text-sm flex items-center justify-center gap-2"
+                >
+                  <span>Admissions Inquiry</span>
+                </Link>
+              </motion.div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── 2. Institutional Verified Strengths & Metrics ── */}
-      <section className="relative z-20 -mt-10 sm:-mt-14 max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl shadow-xl dark:shadow-2xl p-6 sm:p-8 lg:p-9">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      {/* ══════════════════════════════════════════════════════
+          2. FLOATING STATS CARD — Premium Glass
+      ══════════════════════════════════════════════════════ */}
+      <section className="relative z-20 -mt-10 sm:-mt-14 max-w-7xl 2xl:max-w-screen-2xl mx-auto px-3 sm:px-6 lg:px-8 xl:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.5 }}
+          className="glass-card rounded-2xl sm:rounded-3xl shadow-2xl border border-white/60 dark:border-white/[0.06] p-4 sm:p-8 lg:p-10"
+          style={{ boxShadow: '0 20px 60px -15px rgba(0,0,0,0.12), 0 4px 16px -4px rgba(0,0,0,0.06)' }}
+        >
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
             {stats.map((stat, idx) => (
-              <div
-                key={stat.label}
-                className={`text-center space-y-1.5 ${idx % 2 !== 0 && idx !== 3 ? 'border-r-0 sm:border-r border-slate-100 dark:border-slate-800' : ''
-                  } ${idx !== stats.length - 1 ? 'lg:border-r lg:border-slate-100 dark:lg:border-slate-800/80' : ''
-                  }`}
-              >
-                <span className="text-3xl sm:text-4xl font-black text-brand dark:text-brand-300 block tracking-tight">
-                  {stat.value}
-                </span>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider">
-                  {stat.label}
-                </h3>
-                <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  {stat.desc}
-                </p>
-              </div>
+              <StatCard key={stat.label} stat={stat} idx={idx} />
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* ── 3. Institutional Introduction & Academic Mission ── */}
-      <section className="py-16 sm:py-24 bg-white dark:bg-slate-950 transition-colors">
+      {/* ══════════════════════════════════════════════════════
+          3. INSTITUTIONAL INTRODUCTION
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-20 sm:py-28 bg-white dark:bg-[#060912] transition-colors">
         <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 items-center">
 
             {/* Visual Column */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white dark:border-slate-800 group">
+            <FadeInSection className="lg:col-span-5 relative">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80 dark:border-slate-800 group">
                 <img
                   src="CLIClogo.webp"
                   alt="CLIC Campus Awarding Ceremony"
-                  className="w-full h-full aspect-[4/4] object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full aspect-[4/4] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <span className="text-[10px] uppercase font-bold tracking-widest text-brand-300 bg-brand/30 px-2.5 py-1 rounded-full backdrop-blur-md">
                     Academic Heritage
@@ -319,21 +397,25 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Float Experience Badge */}
-              <div className="absolute -bottom-6 -right-4 sm:-bottom-8 sm:-right-6 bg-brand text-white p-4 sm:p-5 rounded-2xl shadow-xl border-2 border-white dark:border-slate-900 hidden sm:block">
+              {/* Float Badge */}
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute -bottom-6 -right-4 sm:-bottom-8 sm:-right-6 bg-gradient-to-br from-brand to-brand-800 text-white p-4 sm:p-5 rounded-2xl shadow-xl border-2 border-white dark:border-slate-900 hidden sm:block"
+              >
                 <span className="text-2xl font-black block">Est. 2020</span>
                 <span className="text-[11px] font-semibold text-brand-100 uppercase tracking-wider">Over a Decade of Trust</span>
-              </div>
-            </div>
+              </motion.div>
+            </FadeInSection>
 
-            {/* Text & Mission Column */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="space-y-2">
-                <span className="text-brand dark:text-brand-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand/5 dark:bg-brand/10 border border-brand/10 px-3.5 py-1.5 rounded-full inline-block">
+            {/* Text Column */}
+            <FadeInSection delay={0.15} className="lg:col-span-7 space-y-6">
+              <div className="space-y-3">
+                <span className="section-badge">
                   About Our Institution
                 </span>
                 <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-                  Welcome to <span className="text-brand dark:text-brand-400">CLIC Campus</span>
+                  Welcome to <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-brand-500">CLIC Campus</span>
                 </h2>
                 <p className="text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-300">
                   To Deliver Quality Education, Develop Practical Skills and Empower Every Learner to Succeed.
@@ -344,7 +426,7 @@ export default function Home() {
                 Located on Sagama Road in Akkaripattu, CLIC Campus is dedicated to bridging the divide between academic qualifications and modern employment demands. Through our specialized schools in Information Technology, English Language, Creative Graphic Design, and Office Administration, students receive intensive hands-on lab training under experienced faculty.
               </p>
 
-              {/* Pillars checklist */}
+              {/* Pillars grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {[
                   '100% Practical Computer Lab Sessions',
@@ -354,76 +436,82 @@ export default function Home() {
                   'Flexible Full-Time & Weekend Batches',
                   'Dedicated Admissions & Career Counseling'
                 ].map((pillar) => (
-                  <div key={pillar} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-                    <CheckCircle className="h-4 w-4 text-emerald-500 shrink-0" />
+                  <motion.div
+                    key={pillar}
+                    whileHover={{ x: 3 }}
+                    className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    <div className="h-5 w-5 rounded-full bg-emerald-100 dark:bg-emerald-950/50 flex items-center justify-center shrink-0">
+                      <CheckCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                    </div>
                     <span>{pillar}</span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
 
-              <div className="pt-3 flex items-center gap-4">
+              <div className="pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand dark:text-brand-300 hover:text-brand-900 dark:hover:text-white group"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand dark:text-brand-300 hover:text-brand-900 dark:hover:text-white group transition-colors"
                 >
                   <span>Learn more about our legacy and leadership</span>
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
-            </div>
-
+            </FadeInSection>
           </div>
         </div>
       </section>
 
-      {/* ── 4. Academic Schools & Departments Showcase ── */}
-      <section className="py-16 sm:py-20 bg-slate-50 dark:bg-slate-900/60 border-y border-slate-200/70 dark:border-slate-800 transition-colors">
+      {/* ══════════════════════════════════════════════════════
+          4. ACADEMIC SCHOOLS & DEPARTMENTS
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-16 sm:py-20 bg-slate-50 dark:bg-[#080c1c] border-y border-slate-200/70 dark:border-white/[0.04] transition-colors">
         <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
 
-          {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div className="space-y-2 max-w-2xl">
-              <span className="text-brand dark:text-brand-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand/5 dark:bg-brand/10 border border-brand/10 px-3.5 py-1 rounded-full inline-block">
-                Academic Faculties
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Our Schools & Departments
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 font-light">
-                Explore specialized academic divisions designed to develop targeted expertise and career readiness.
-              </p>
+          <FadeInSection>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+              <div className="space-y-3 max-w-2xl">
+                <span className="section-badge">Academic Faculties</span>
+                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  Our Schools & Departments
+                </h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400 font-light">
+                  Explore specialized academic divisions designed to develop targeted expertise and career readiness.
+                </p>
+              </div>
+              <Link
+                to="/courses"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand dark:text-brand-300 hover:underline shrink-0 group"
+              >
+                <span>Explore All Academic Programs</span>
+                <ChevronRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
             </div>
-            <Link
-              to="/courses"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand dark:text-brand-300 hover:underline shrink-0"
-            >
-              <span>Explore All Academic Programs</span>
-              <ChevronRight className="h-4 w-4" />
-            </Link>
-          </div>
+          </FadeInSection>
 
           {/* Schools Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {schoolsData.map((school) => (
+            {schoolsData.map((school, idx) => (
               <motion.div
                 key={school.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4 }}
-                className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:shadow-brand/5 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className="card-premium flex flex-col justify-between group"
               >
                 <div>
-                  {/* School Image header */}
-                  <div className="relative h-44 overflow-hidden bg-slate-100 dark:bg-slate-800">
+                  {/* School Image */}
+                  <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800 rounded-t-2xl">
                     <img
                       src={school.image}
                       alt={school.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
                     <div className="absolute top-3.5 right-3.5">
-                      <span className="text-[10px] font-bold text-white bg-brand/80 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-white bg-brand/85 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
                         {school.badge}
                       </span>
                     </div>
@@ -431,20 +519,16 @@ export default function Home() {
                       <span className="text-[10px] font-bold text-brand-300 uppercase tracking-widest block">
                         {school.code} • {school.courseCount} Program{school.courseCount > 1 ? 's' : ''} Available
                       </span>
-                      <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
-                        {school.name}
-                      </h3>
+                      <h3 className="text-base sm:text-lg font-bold text-white leading-snug">{school.name}</h3>
                     </div>
                   </div>
 
                   {/* Body */}
-                  <div className="p-5 sm:p-6 space-y-3.5">
+                  <div className="p-5 sm:p-6 space-y-4">
                     <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-light line-clamp-3">
                       {school.description}
                     </p>
-
-                    {/* Career pathways */}
-                    <div className="space-y-1.5 pt-1">
+                    <div className="space-y-2">
                       <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">
                         Key Career Outcomes:
                       </span>
@@ -452,7 +536,7 @@ export default function Home() {
                         {school.careerOutlooks.slice(0, 3).map((career) => (
                           <span
                             key={career}
-                            className="text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-lg"
+                            className="text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-0.5 rounded-lg"
                           >
                             {career}
                           </span>
@@ -462,8 +546,8 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Footer Action */}
-                <div className="px-5 sm:px-6 py-4 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40 flex items-center justify-between">
+                {/* Footer */}
+                <div className="px-5 sm:px-6 py-4 border-t border-slate-100 dark:border-white/[0.05] bg-slate-50/50 dark:bg-white/[0.02] rounded-b-2xl flex items-center justify-between">
                   <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                     Lead: <strong className="text-slate-700 dark:text-slate-300">{school.headOfDept}</strong>
                   </span>
@@ -478,51 +562,48 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* ── 5. Featured Courses Catalog Showcase ── */}
-      <section className="py-16 sm:py-24 bg-white dark:bg-slate-950 transition-colors">
+      {/* ══════════════════════════════════════════════════════
+          5. FEATURED DIPLOMA PROGRAMS
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-20 sm:py-28 bg-white dark:bg-[#060912] transition-colors">
         <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
 
-          {/* Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <span className="text-brand dark:text-brand-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand/5 dark:bg-brand/10 border border-brand/10 px-3.5 py-1.5 rounded-full inline-block">
-              Flagship Qualifications
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Featured Diploma Programs
-            </h2>
-            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-light">
-              Explore our core diploma credentials designed for immediate employment and career enhancement.
-            </p>
-          </div>
+          <FadeInSection>
+            <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+              <span className="section-badge">Flagship Qualifications</span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Featured Diploma Programs
+              </h2>
+              <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-light">
+                Explore our core diploma credentials designed for immediate employment and career enhancement.
+              </p>
+            </div>
+          </FadeInSection>
 
-          {/* Featured Courses Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
             {courses.slice(0, 6).map((course, idx) => (
               <motion.div
                 key={course.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:shadow-brand/5 group transition-all duration-300 flex flex-col justify-between"
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className="card-premium flex flex-col justify-between group"
               >
-                {/* Image & Header */}
                 <div>
-                  <div className="relative h-44 overflow-hidden bg-slate-100 dark:bg-slate-800">
+                  <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800 rounded-t-2xl">
                     <img
                       src={course.thumbnail}
                       alt={course.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
 
-                    {/* Badges */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-brand-900 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-brand-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
                         {course.dept}
                       </span>
                       <span className="text-[10px] font-bold text-white bg-emerald-600/90 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
@@ -538,7 +619,6 @@ export default function Home() {
                     </div>
                   </div>
 
-                  {/* Body Content */}
                   <div className="p-6 space-y-3.5">
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-brand dark:group-hover:text-brand-300 transition-colors">
                       {course.title}
@@ -547,7 +627,6 @@ export default function Home() {
                       {course.desc}
                     </p>
 
-                    {/* Syllabus preview chips */}
                     <div className="space-y-1.5 pt-1">
                       <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">
                         Core Syllabus Modules:
@@ -564,17 +643,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Card Footer: Fee & Action */}
-                <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40 flex items-center justify-between">
+                <div className="px-6 py-4 border-t border-slate-100 dark:border-white/[0.05] bg-slate-50/60 dark:bg-white/[0.02] rounded-b-2xl flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">Tuition Fee</span>
                     <span className="text-sm font-extrabold text-slate-900 dark:text-white">{course.fees}</span>
                   </div>
-
                   <div className="flex items-center gap-2">
                     <Link
                       to={`/contact?course=${encodeURIComponent(course.title)}`}
-                      className="bg-brand hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors shadow-xs"
+                      className="bg-gradient-to-br from-brand to-brand-800 hover:from-brand-700 hover:to-brand-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-sm"
                     >
                       Inquire
                     </Link>
@@ -590,31 +667,42 @@ export default function Home() {
             ))}
           </div>
 
-          {/* View All Action */}
-          <div className="text-center mt-12">
-            <Link
-              to="/courses"
-              className="inline-flex items-center gap-2 bg-brand text-white hover:bg-brand-800 font-bold px-8 py-4 rounded-2xl shadow-md transition-all duration-200 text-sm"
-            >
-              <span>Explore Complete Course Catalog & Syllabuses</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
+          <FadeInSection delay={0.1} className="text-center mt-12">
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+              <Link
+                to="/courses"
+                className="inline-flex items-center gap-2 bg-gradient-to-br from-brand to-brand-800 hover:from-brand-700 hover:to-brand-900 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-brand/20 hover:shadow-brand/35 transition-all duration-300 text-sm"
+              >
+                <span>Explore Complete Course Catalog & Syllabuses</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </motion.div>
+          </FadeInSection>
         </div>
       </section>
 
-      {/* ── 6. Course Combination Offers Banner ── */}
-      <section className="py-16 sm:py-20 bg-gradient-to-br from-brand-950 via-slate-950 to-brand-900 text-white relative overflow-hidden">
-        {/* Subtle background ambient lights */}
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-brand-600/20 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-rose-600/15 blur-3xl pointer-events-none" />
+      {/* ══════════════════════════════════════════════════════
+          6. COMBO OFFERS PREMIUM BANNER
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-16 sm:py-20 bg-gradient-to-br from-brand-950 via-[#0d0414] to-brand-900 text-white relative overflow-hidden">
+        {/* Ambient blobs */}
+        <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-brand-600/20 blur-5xl pointer-events-none animate-blob" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-rose-600/15 blur-5xl pointer-events-none animate-blob animation-delay-2000" />
+
+        {/* Grid pattern */}
+        <div
+          className="absolute inset-0 opacity-[0.04] pointer-events-none"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
+            backgroundSize: '40px 40px'
+          }}
+        />
 
         <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-            <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
-              <span className="inline-flex items-center gap-1.5 text-brand-200 text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-md">
+            <FadeInSection className="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <span className="inline-flex items-center gap-1.5 text-brand-200 text-xs font-bold uppercase tracking-widest bg-white/8 px-3.5 py-1.5 rounded-full backdrop-blur-md border border-white/10">
                 <BadgePercent className="h-4 w-4 text-amber-300" />
                 Special Combination Discounts
               </span>
@@ -626,27 +714,32 @@ export default function Home() {
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                <Link
-                  to="/courses#course-offers"
-                  className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-7 py-3.5 rounded-2xl shadow-lg transition-all text-sm flex items-center justify-center gap-2"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>View All 13 Combo Offers</span>
-                </Link>
-                <Link
-                  to="/contact?course=Smart%20Combo%20(English%20%2B%20IT)"
-                  className="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-2xl transition-all text-sm flex items-center justify-center"
-                >
-                  Inquire Smart Combo
-                </Link>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    to="/courses#course-offers"
+                    className="bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-slate-950 font-extrabold px-7 py-3.5 rounded-2xl shadow-lg shadow-amber-900/30 transition-all text-sm flex items-center justify-center gap-2"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    <span>View All 13 Combo Offers</span>
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    to="/contact?course=Smart%20Combo%20(English%20%2B%20IT)"
+                    className="bg-white/8 hover:bg-white/14 border border-white/20 hover:border-white/35 text-white font-semibold px-6 py-3.5 rounded-2xl transition-all text-sm flex items-center justify-center backdrop-blur-sm"
+                  >
+                    Inquire Smart Combo
+                  </Link>
+                </motion.div>
               </div>
-            </div>
+            </FadeInSection>
 
-            {/* Top Combo Card Feature */}
-            <div className="lg:col-span-5">
-              <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl">
+            {/* Combo Card Feature */}
+            <FadeInSection delay={0.15} className="lg:col-span-5">
+              <div className="bg-white/[0.07] backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl"
+                style={{ boxShadow: '0 20px 60px -15px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1)' }}>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold bg-amber-400 text-slate-950 px-3 py-1 rounded-full uppercase tracking-wider">
+                  <span className="text-xs font-bold bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 px-3 py-1 rounded-full uppercase tracking-wider">
                     Most Popular Combo
                   </span>
                   <span className="text-xs text-brand-200 font-semibold">2026 Intake</span>
@@ -657,7 +750,7 @@ export default function Home() {
                   <p className="text-xs text-slate-300 mt-1">Dual diploma credential covering corporate English fluency & computer technology.</p>
                 </div>
 
-                <div className="bg-slate-950/60 rounded-2xl p-4 border border-white/10 space-y-2">
+                <div className="bg-black/30 rounded-2xl p-4 border border-white/8 space-y-2">
                   <div className="flex items-center justify-between text-xs text-slate-400">
                     <span>Individual Total Fee:</span>
                     <span className="line-through">Rs. 50,000/=</span>
@@ -666,57 +759,59 @@ export default function Home() {
                     <span>Combo Discount Savings:</span>
                     <span>− Rs. 22,000/=</span>
                   </div>
-                  <div className="border-t border-white/10 pt-2 flex items-center justify-between">
+                  <div className="border-t border-white/8 pt-2 flex items-center justify-between">
                     <span className="text-xs font-bold text-white uppercase tracking-wider">Final Combo Tuition:</span>
                     <span className="text-xl font-black text-amber-300">Rs. 28,000/=</span>
                   </div>
                 </div>
 
-                <Link
-                  to="/contact?course=English%20%2B%20IT%20Smart%20Combo"
-                  className="w-full bg-brand hover:bg-brand-600 text-white font-bold py-3.5 rounded-xl transition-all text-center block text-xs uppercase tracking-wider shadow-md"
-                >
-                  Enroll In Smart Combo Now
-                </Link>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    to="/contact?course=English%20%2B%20IT%20Smart%20Combo"
+                    className="relative overflow-hidden w-full bg-gradient-to-br from-brand to-brand-800 hover:from-brand-700 hover:to-brand-900 text-white font-bold py-3.5 rounded-xl transition-all text-center block text-xs uppercase tracking-wider shadow-md group"
+                  >
+                    <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                    <span className="relative">Enroll In Smart Combo Now</span>
+                  </Link>
+                </motion.div>
               </div>
-            </div>
-
+            </FadeInSection>
           </div>
         </div>
       </section>
 
-      {/* ── 7. Why Choose Us / Institutional Strengths ── */}
-      <section className="py-16 sm:py-24 bg-white dark:bg-slate-950 transition-colors">
+      {/* ══════════════════════════════════════════════════════
+          7. WHY CHOOSE US — BENTO GRID BENEFITS
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-20 sm:py-28 bg-white dark:bg-[#060912] transition-colors">
         <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
 
-          {/* Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <span className="text-brand dark:text-brand-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand/5 dark:bg-brand/10 border border-brand/10 px-3.5 py-1.5 rounded-full inline-block">
-              Institutional Advantage
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Why Study at CLIC Campus?
-            </h2>
-            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-light">
-              We stand apart through our commitment to practical exposure, industry-relevant curriculum, and personalized student mentoring.
-            </p>
-          </div>
+          <FadeInSection>
+            <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+              <span className="section-badge">Institutional Advantage</span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Why Study at CLIC Campus?
+              </h2>
+              <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-light">
+                We stand apart through our commitment to practical exposure, industry-relevant curriculum, and personalized student mentoring.
+              </p>
+            </div>
+          </FadeInSection>
 
-          {/* Benefits Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {benefits.map((benefit, idx) => (
               <motion.div
                 key={benefit.title}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, delay: idx * 0.1 }}
-                className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-7 sm:p-8 rounded-3xl shadow-xs hover:shadow-xl hover:shadow-brand/5 group transition-all duration-300 flex items-start gap-5"
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="card-premium p-7 sm:p-8 flex items-start gap-5 group"
               >
-                <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-4 rounded-2xl group-hover:bg-brand group-hover:text-white transition-colors duration-300 shrink-0">
+                <div className="bg-brand/8 dark:bg-brand-950/50 text-brand dark:text-brand-300 p-4 rounded-2xl group-hover:bg-gradient-to-br group-hover:from-brand group-hover:to-brand-800 group-hover:text-white group-hover:shadow-brand/30 group-hover:shadow-lg transition-all duration-400 shrink-0">
                   <benefit.icon className="h-6 w-6" />
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-2 relative z-10">
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand dark:group-hover:text-brand-300 transition-colors">
                     {benefit.title}
                   </h3>
@@ -727,64 +822,60 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* ── 8. Campus Highlights & Activities ── */}
-      <section className="py-16 sm:py-20 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800 transition-colors">
+      {/* ══════════════════════════════════════════════════════
+          8. CAMPUS HIGHLIGHTS
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-16 sm:py-20 bg-slate-50 dark:bg-[#080c1c] border-y border-slate-200/70 dark:border-white/[0.04] transition-colors">
         <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div className="space-y-2 max-w-2xl">
-              <span className="text-brand dark:text-brand-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand/5 dark:bg-brand/10 border border-brand/10 px-3.5 py-1 rounded-full inline-block">
-                Campus Life & Milestones
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Latest Highlights & Events
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 font-light">
-                Discover authentic student life, award ceremonies, academic seminars, and community service at CLIC Campus.
-              </p>
+          <FadeInSection>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+              <div className="space-y-3 max-w-2xl">
+                <span className="section-badge">Campus Life & Milestones</span>
+                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  Latest Highlights & Events
+                </h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400 font-light">
+                  Discover authentic student life, award ceremonies, academic seminars, and community service at CLIC Campus.
+                </p>
+              </div>
+              <Link to="/about#campus-gallery" className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand dark:text-brand-300 hover:underline shrink-0 group">
+                <span>View Full Campus Photo Gallery</span>
+                <ChevronRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
             </div>
-            <Link
-              to="/about#campus-gallery"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand dark:text-brand-300 hover:underline shrink-0"
-            >
-              <span>View Full Campus Photo Gallery</span>
-              <ChevronRight className="h-4 w-4" />
-            </Link>
-          </div>
+          </FadeInSection>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {campusHighlights.map((item, idx) => (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:shadow-brand/5 group transition-all duration-300 flex flex-col justify-between"
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="card-premium flex flex-col justify-between group"
               >
                 <div>
-                  <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
+                  <div className="relative h-52 overflow-hidden bg-slate-100 dark:bg-slate-800 rounded-t-2xl">
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                     <div className="absolute top-3 left-3">
-                      <span className="text-[10px] font-bold text-white bg-brand/80 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-white bg-brand/85 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
                         {item.category}
                       </span>
                     </div>
                   </div>
 
                   <div className="p-6 space-y-2">
-                    <span className="text-[11px] font-semibold text-brand dark:text-brand-300 block">
-                      {item.date}
-                    </span>
+                    <span className="text-[11px] font-semibold text-brand dark:text-brand-300 block">{item.date}</span>
                     <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand dark:group-hover:text-brand-300 transition-colors">
                       {item.title}
                     </h3>
@@ -794,10 +885,10 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="px-6 py-3.5 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
+                <div className="px-6 py-3.5 border-t border-slate-100 dark:border-white/[0.05] bg-slate-50/50 dark:bg-white/[0.02] rounded-b-2xl">
                   <Link
-                    to="/about"
-                    className="text-xs font-bold text-brand dark:text-brand-300 hover:text-brand-900 flex items-center gap-1 group/btn"
+                    to="/about#campus-gallery"
+                    className="text-xs font-bold text-brand dark:text-brand-300 hover:text-brand-800 flex items-center gap-1 group/btn"
                   >
                     <span>Read Campus Story</span>
                     <ChevronRight className="h-4 w-4 group-hover/btn:translate-x-0.5 transition-transform" />
@@ -806,130 +897,166 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* ── 9. Student Voices & Verified Testimonials ── */}
-      <section className="py-16 sm:py-24 bg-white dark:bg-slate-950 transition-colors">
+      {/* ══════════════════════════════════════════════════════
+          9. TESTIMONIALS — Premium Slider
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-20 sm:py-28 bg-white dark:bg-[#060912] transition-colors">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center mb-14 space-y-3">
-            <span className="text-brand dark:text-brand-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand/5 dark:bg-brand/10 border border-brand/10 px-3.5 py-1.5 rounded-full inline-block">
-              Student Experiences
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              What Our Scholars Say
-            </h2>
-          </div>
-
-          {/* Testimonial Card Slider */}
-          <div className="relative bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-10 md:p-12 shadow-sm min-h-[300px] flex flex-col justify-between">
-
-            {/* Ambient quote mark */}
-            <div className="absolute top-6 left-6 text-brand/10 dark:text-slate-800 text-6xl font-serif select-none pointer-events-none">
-              “
+          <FadeInSection>
+            <div className="text-center mb-14 space-y-3">
+              <span className="section-badge">Student Experiences</span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                What Our Scholars Say
+              </h2>
             </div>
+          </FadeInSection>
 
-            <div className="relative z-10 flex-grow flex items-center">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentSlide}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.35 }}
-                  className="space-y-6 w-full"
-                >
-                  <p className="text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-300 italic leading-relaxed font-light">
-                    "{testimonials[currentSlide].quote}"
-                  </p>
+          <FadeInSection delay={0.1}>
+            <div className="relative card-premium p-6 sm:p-10 md:p-12 min-h-[300px] flex flex-col justify-between">
 
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={testimonials[currentSlide].image}
-                      alt={testimonials[currentSlide].name}
-                      className="h-13 w-13 sm:h-14 sm:w-14 rounded-2xl object-cover border-2 border-brand/20 shadow-md bg-slate-100 dark:bg-slate-800"
-                    />
-                    <div>
-                      <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                        {testimonials[currentSlide].name}
-                      </h4>
-                      <p className="text-xs text-brand dark:text-brand-300 font-semibold">
-                        {testimonials[currentSlide].role}
-                      </p>
+              {/* Ambient quote mark */}
+              <div className="absolute top-6 left-6 text-brand/8 dark:text-brand/10 text-8xl font-serif select-none pointer-events-none leading-none" aria-hidden="true">
+                "
+              </div>
+
+              {/* Gradient accent line */}
+              <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-brand/30 to-transparent" />
+
+              <div className="relative z-10 flex-grow flex items-center">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentSlide}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+                    className="space-y-6 w-full"
+                  >
+                    <p className="text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-300 italic leading-relaxed font-light">
+                      "{testimonials[currentSlide].quote}"
+                    </p>
+
+                    <div className="flex items-center gap-4">
+                      <img
+                        src={testimonials[currentSlide].image}
+                        alt={testimonials[currentSlide].name}
+                        className="h-14 w-14 rounded-2xl object-cover border-2 border-brand/20 shadow-md bg-slate-100 dark:bg-slate-800"
+                      />
+                      <div>
+                        <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                          {testimonials[currentSlide].name}
+                        </h4>
+                        <p className="text-xs text-brand dark:text-brand-300 font-semibold">
+                          {testimonials[currentSlide].role}
+                        </p>
+                      </div>
                     </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Slider Controls */}
+              <div className="flex items-center justify-between border-t border-slate-100 dark:border-white/[0.05] pt-6 mt-8">
+                <div className="flex items-center gap-1 text-amber-400">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 ml-1.5">5.0 Star Rating</span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {/* Dot indicators */}
+                  <div className="flex gap-1.5 mr-2">
+                    {testimonials.map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setCurrentSlide(i)}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          i === currentSlide ? 'w-5 bg-brand' : 'w-1.5 bg-slate-300 dark:bg-slate-700'
+                        }`}
+                        aria-label={`Go to slide ${i + 1}`}
+                      />
+                    ))}
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Slider Controls */}
-            <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-6 mt-8">
-              <div className="flex items-center gap-1 text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-                <span className="text-xs font-bold text-slate-500 ml-1.5">5.0 Star Rating</span>
-              </div>
-
-              <div className="flex gap-2">
-                <button
-                  onClick={prevSlide}
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
-                  aria-label="Previous Slide"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={nextSlide}
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
-                  aria-label="Next Slide"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                    onClick={prevSlide}
+                    className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+                    aria-label="Previous Slide"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+                    onClick={nextSlide}
+                    className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+                    aria-label="Next Slide"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </motion.button>
+                </div>
               </div>
             </div>
-
-          </div>
-
+          </FadeInSection>
         </div>
       </section>
 
-      {/* ── 10. Direct Admissions & Campus Call To Action ── */}
-      <section className="py-16 sm:py-20 bg-brand text-white relative overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-brand-800/40 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-brand-950/50 blur-3xl pointer-events-none" />
+      {/* ══════════════════════════════════════════════════════
+          10. CTA — PREMIUM ADMISSIONS BANNER
+      ══════════════════════════════════════════════════════ */}
+      <section className="py-16 sm:py-20 bg-gradient-to-br from-brand to-brand-950 text-white relative overflow-hidden">
+        {/* Decorative blobs */}
+        <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-brand-700/30 blur-5xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-brand-950/60 blur-5xl pointer-events-none" />
+        <div className="absolute inset-0 opacity-[0.05] pointer-events-none"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
+            backgroundSize: '40px 40px'
+          }}
+        />
+
+        {/* Inner shine */}
+        <div className="absolute inset-0 bg-gradient-to-br from-white/[0.07] to-transparent pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
-          <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full text-brand-100 text-xs font-semibold backdrop-blur-md">
-            <MapPin className="h-3.5 w-3.5 text-brand-200" />
-            <span>Akkaripattu Campus • Sagama Road</span>
-          </div>
+          <FadeInSection>
+            <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full text-brand-100 text-xs font-semibold backdrop-blur-md border border-white/15">
+              <MapPin className="h-3.5 w-3.5 text-brand-200" />
+              <span>Akkaripattu Campus • Sagama Road</span>
+            </div>
 
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
-            Ready to Begin Your Educational Journey?
-          </h2>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mt-4">
+              Ready to Begin Your Educational Journey?
+            </h2>
 
-          <p className="text-sm sm:text-base text-brand-100 max-w-xl mx-auto font-light leading-relaxed">
-            Our admissions specialists are ready to guide you through course selection, syllabus details, and flexible installment plans. Get in touch with us today.
-          </p>
+            <p className="text-sm sm:text-base text-brand-100 max-w-xl mx-auto font-light leading-relaxed mt-4">
+              Our admissions specialists are ready to guide you through course selection, syllabus details, and flexible installment plans. Get in touch with us today.
+            </p>
 
-          <div className="pt-2 flex flex-col sm:flex-row gap-3.5 justify-center items-center">
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto bg-white hover:bg-slate-100 text-brand text-center font-bold px-8 py-4 rounded-2xl shadow-xl transition-all duration-200 text-sm"
-            >
-              Submit an Admissions Inquiry
-            </Link>
-            <a
-              href="tel:+94777635657"
-              className="w-full sm:w-auto border border-white/40 hover:bg-white/10 text-white text-center font-semibold px-8 py-4 rounded-2xl transition-all duration-200 text-sm"
-            >
-              Call Campus Hotline: 077 763 5657
-            </a>
-          </div>
+            <div className="pt-4 flex flex-col sm:flex-row gap-3.5 justify-center items-center">
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  to="/contact"
+                  className="relative overflow-hidden w-full sm:w-auto bg-white hover:bg-slate-50 text-brand text-center font-bold px-8 py-4 rounded-2xl shadow-xl transition-all duration-300 text-sm group"
+                >
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-brand/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                  <span className="relative">Submit an Admissions Inquiry</span>
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <a
+                  href="tel:+94777635657"
+                  className="w-full sm:w-auto border border-white/30 hover:bg-white/10 hover:border-white/50 text-white text-center font-semibold px-8 py-4 rounded-2xl transition-all duration-300 text-sm backdrop-blur-sm"
+                >
+                  Call Campus Hotline: 077 763 5657
+                </a>
+              </motion.div>
+            </div>
+          </FadeInSection>
         </div>
       </section>
 

@@ -15,7 +15,8 @@ import {
   MapPin,
   ShieldCheck,
   Star,
-  ArrowUpDown
+  ArrowUpDown,
+  Sparkles
 } from 'lucide-react';
 import {
   courses,
@@ -44,7 +45,7 @@ export default function Courses() {
   const deptParam = searchParams.get('dept');
   const selectedDept = deptParam && departments.includes(deptParam) ? deptParam : 'All';
 
-  // Handle highlighted course from URL (e.g., from search modal or home link)
+  // Handle highlighted course from URL
   useEffect(() => {
     const highlightId = searchParams.get('highlight');
     if (highlightId) {
@@ -83,7 +84,6 @@ export default function Courses() {
   const filteredCourses = useMemo(() => {
     return courses
       .filter((course) => {
-        // Search Query Match (Title, Description, Department, Syllabus, Lecturer Name)
         const q = searchQuery.toLowerCase().trim();
         const matchesSearch =
           q === '' ||
@@ -94,13 +94,8 @@ export default function Courses() {
           course.syllabus.some((item) => item.toLowerCase().includes(q)) ||
           course.lecturers.some((lec) => lec.name.toLowerCase().includes(q));
 
-        // Department Match
         const matchesDept = selectedDept === 'All' || course.dept === selectedDept;
-
-        // Qualification Level Match
         const matchesLevel = selectedLevel === 'All Levels' || course.level === selectedLevel;
-
-        // Delivery Mode Match
         const matchesMode =
           selectedMode === 'All Modes' || course.deliveryMode.includes(selectedMode.split(' ')[0]);
 
@@ -111,7 +106,7 @@ export default function Courses() {
         if (sortBy === 'name-desc') return b.title.localeCompare(a.title);
         if (sortBy === 'fee-asc') return a.numericFee - b.numericFee;
         if (sortBy === 'fee-desc') return b.numericFee - a.numericFee;
-        return 0; // 'featured' preserves catalog ordering
+        return 0;
       });
   }, [searchQuery, selectedDept, selectedLevel, selectedMode, sortBy]);
 
@@ -136,29 +131,49 @@ export default function Courses() {
     sortBy !== 'featured';
 
   return (
-    <div className="w-full flex-grow pt-20 sm:pt-24 bg-white dark:bg-slate-950 transition-colors">
+    <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#060912] transition-colors relative overflow-hidden">
+      {/* Ambient background decoration */}
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-brand-900/10 dark:bg-brand-950/20 blur-[130px] rounded-full pointer-events-none -z-10" />
+
       <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-10 sm:py-14">
 
         {/* ── Page Header ── */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3">
-          <span className="text-brand dark:text-brand-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand/5 dark:bg-brand/10 border border-brand/10 px-4 py-1.5 rounded-full inline-block">
-            Academic Catalog • 2026 Intakes
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Explore Professional Diplomas
-          </h1>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-light max-w-2xl mx-auto leading-relaxed">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <span className="section-badge inline-flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-brand dark:text-brand-300" />
+              Academic Catalog • 2026 Intakes
+            </span>
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]"
+          >
+            Explore Professional <span className="text-gradient-brand">Diplomas</span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-sm sm:text-base md:text-lg text-slate-500 dark:text-slate-400 font-light max-w-2xl mx-auto leading-relaxed"
+          >
             Search our comprehensive, practical qualification portfolio across 6 major departments. Gain career-ready skills under expert lecturers at our Akkaripattu campus.
-          </p>
+          </motion.p>
 
-          {/* Catalog View Tabs (Diplomas vs Combo Offers) */}
-          <div className="flex items-center justify-center gap-2 pt-4">
+          {/* Catalog View Tabs */}
+          <div className="flex items-center justify-center gap-3 pt-4">
             <button
               onClick={() => setActiveTab('courses')}
-              className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+              className={`px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-2 cursor-pointer ${
                 activeTab === 'courses'
-                  ? 'bg-brand text-white shadow-md shadow-brand/20'
-                  : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+                  ? 'bg-gradient-to-r from-brand to-brand-800 text-white shadow-lg shadow-brand/25 scale-105'
+                  : 'card-premium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <BookOpen className="h-4 w-4" />
@@ -166,10 +181,10 @@ export default function Courses() {
             </button>
             <button
               onClick={() => setActiveTab('offers')}
-              className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+              className={`px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-2 cursor-pointer ${
                 activeTab === 'offers'
-                  ? 'bg-brand text-white shadow-md shadow-brand/20'
-                  : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
+                  ? 'bg-gradient-to-r from-brand to-brand-800 text-white shadow-lg shadow-brand/25 scale-105'
+                  : 'card-premium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <BadgePercent className="h-4 w-4 text-amber-400" />
@@ -178,11 +193,11 @@ export default function Courses() {
           </div>
         </div>
 
-        {/* ── COURSE DISCOVERY CONTROLS ── */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-xs mb-10 space-y-5">
+        {/* ── COURSE DISCOVERY CONTROLS (Glass card) ── */}
+        <div className="card-premium p-6 sm:p-8 rounded-3xl mb-12 space-y-6">
           
           {/* Top Row: Live Search Input + Sorting */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             
             {/* Search Input */}
             <div className="md:col-span-8 relative">
@@ -192,12 +207,12 @@ export default function Courses() {
                 placeholder="Search course title, syllabus topic, keywords, or lecturers..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 pl-11 pr-10 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand dark:focus:border-brand-400 transition-colors text-sm font-medium"
+                className="w-full bg-slate-50 dark:bg-slate-950/80 text-slate-900 dark:text-white placeholder-slate-400 pl-11 pr-10 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all text-sm font-medium"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
                   aria-label="Clear Search"
                 >
                   <X className="h-4 w-4" />
@@ -212,7 +227,7 @@ export default function Courses() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 pl-10 pr-8 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium outline-none focus:border-brand cursor-pointer"
+                  className="w-full bg-slate-50 dark:bg-slate-950/80 text-slate-700 dark:text-slate-200 pl-10 pr-8 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all cursor-pointer"
                 >
                   <option value="featured">Sort by: Featured</option>
                   <option value="name-asc">Course Name: A to Z</option>
@@ -226,7 +241,7 @@ export default function Courses() {
           </div>
 
           {/* Middle Row: Department Filter Buttons */}
-          <div className="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+          <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
             <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">
               Filter by Department:
             </span>
@@ -237,9 +252,9 @@ export default function Courses() {
                   <button
                     key={dept}
                     onClick={() => handleDeptFilter(dept)}
-                    className={`text-xs font-semibold px-4 py-2 rounded-xl transition-all duration-200 border ${
+                    className={`text-xs font-semibold px-4 py-2 rounded-xl transition-all duration-200 border cursor-pointer ${
                       isSelected
-                        ? 'bg-brand border-brand text-white shadow-xs'
+                        ? 'bg-brand border-brand text-white shadow-md shadow-brand/20 scale-105'
                         : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-brand/40'
                     }`}
                   >
@@ -251,7 +266,7 @@ export default function Courses() {
           </div>
 
           {/* Bottom Row: Additional Advanced Filters & Active Pill Counts */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs">
             
             {/* Qualification Level & Delivery Mode Dropdowns */}
             <div className="flex flex-wrap items-center gap-3">
@@ -260,7 +275,7 @@ export default function Courses() {
                 <select
                   value={selectedLevel}
                   onChange={(e) => setSelectedLevel(e.target.value)}
-                  className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-none"
+                  className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-none focus:border-brand"
                 >
                   {qualificationLevels.map((lvl) => (
                     <option key={lvl} value={lvl}>{lvl}</option>
@@ -273,7 +288,7 @@ export default function Courses() {
                 <select
                   value={selectedMode}
                   onChange={(e) => setSelectedMode(e.target.value)}
-                  className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-none"
+                  className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 outline-none focus:border-brand"
                 >
                   {deliveryModes.map((mode) => (
                     <option key={mode} value={mode}>{mode}</option>
@@ -291,7 +306,7 @@ export default function Courses() {
               {hasActiveFilters && (
                 <button
                   onClick={handleClearAll}
-                  className="inline-flex items-center gap-1 text-brand dark:text-brand-300 font-bold hover:underline"
+                  className="inline-flex items-center gap-1 text-brand dark:text-brand-300 font-bold hover:underline cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset Filters</span>
@@ -306,27 +321,27 @@ export default function Courses() {
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="text-[11px] font-semibold text-slate-400">Active Filters:</span>
               {searchQuery && (
-                <span className="inline-flex items-center gap-1 text-xs bg-brand/10 text-brand dark:text-brand-300 px-3 py-1 rounded-full font-medium">
+                <span className="inline-flex items-center gap-1 text-xs bg-brand/10 border border-brand/20 text-brand dark:text-brand-300 px-3 py-1 rounded-full font-medium">
                   Keyword: "{searchQuery}"
-                  <button onClick={() => setSearchQuery('')}><X className="h-3 w-3" /></button>
+                  <button onClick={() => setSearchQuery('')} className="cursor-pointer"><X className="h-3 w-3" /></button>
                 </span>
               )}
               {selectedDept !== 'All' && (
-                <span className="inline-flex items-center gap-1 text-xs bg-brand/10 text-brand dark:text-brand-300 px-3 py-1 rounded-full font-medium">
+                <span className="inline-flex items-center gap-1 text-xs bg-brand/10 border border-brand/20 text-brand dark:text-brand-300 px-3 py-1 rounded-full font-medium">
                   Dept: {selectedDept}
-                  <button onClick={() => handleDeptFilter('All')}><X className="h-3 w-3" /></button>
+                  <button onClick={() => handleDeptFilter('All')} className="cursor-pointer"><X className="h-3 w-3" /></button>
                 </span>
               )}
               {selectedLevel !== 'All Levels' && (
-                <span className="inline-flex items-center gap-1 text-xs bg-brand/10 text-brand dark:text-brand-300 px-3 py-1 rounded-full font-medium">
+                <span className="inline-flex items-center gap-1 text-xs bg-brand/10 border border-brand/20 text-brand dark:text-brand-300 px-3 py-1 rounded-full font-medium">
                   Level: {selectedLevel}
-                  <button onClick={() => setSelectedLevel('All Levels')}><X className="h-3 w-3" /></button>
+                  <button onClick={() => setSelectedLevel('All Levels')} className="cursor-pointer"><X className="h-3 w-3" /></button>
                 </span>
               )}
               {selectedMode !== 'All Modes' && (
-                <span className="inline-flex items-center gap-1 text-xs bg-brand/10 text-brand dark:text-brand-300 px-3 py-1 rounded-full font-medium">
+                <span className="inline-flex items-center gap-1 text-xs bg-brand/10 border border-brand/20 text-brand dark:text-brand-300 px-3 py-1 rounded-full font-medium">
                   Mode: {selectedMode}
-                  <button onClick={() => setSelectedMode('All Modes')}><X className="h-3 w-3" /></button>
+                  <button onClick={() => setSelectedMode('All Modes')} className="cursor-pointer"><X className="h-3 w-3" /></button>
                 </span>
               )}
             </div>
@@ -339,7 +354,7 @@ export default function Courses() {
           <>
             {/* Empty State */}
             {filteredCourses.length === 0 && (
-              <div className="text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-12 sm:p-16 rounded-3xl shadow-sm space-y-4">
+              <div className="text-center card-premium p-12 sm:p-16 rounded-3xl space-y-4">
                 <BookOpen className="h-14 w-14 text-slate-300 dark:text-slate-600 mx-auto" />
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white">No Matching Courses Found</h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto font-light">
@@ -347,7 +362,7 @@ export default function Courses() {
                 </p>
                 <button
                   onClick={handleClearAll}
-                  className="bg-brand hover:bg-brand-800 text-white font-bold px-6 py-3 rounded-2xl text-xs transition-colors shadow-xs"
+                  className="btn-primary inline-flex items-center gap-2 cursor-pointer"
                 >
                   Reset All Filters
                 </button>
@@ -361,39 +376,40 @@ export default function Courses() {
                   <motion.div
                     key={course.id}
                     layout
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.28 }}
-                    className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:shadow-brand/5 group transition-all duration-300 flex flex-col justify-between"
+                    transition={{ duration: 0.3 }}
+                    whileHover={{ y: -6 }}
+                    className="card-premium rounded-3xl overflow-hidden group flex flex-col justify-between"
                   >
                     <div>
                       {/* Image Header with Badge and Mode */}
-                      <div className="relative h-44 overflow-hidden bg-slate-100 dark:bg-slate-800">
+                      <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
                         <img
                           src={course.thumbnail}
                           alt={course.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
                         
                         {/* Top Badges */}
                         <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                          <span className="text-[10px] font-bold text-brand-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
+                          <span className="text-[10px] font-bold text-brand-900 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
                             {course.dept}
                           </span>
-                          <span className="text-[10px] font-bold text-white bg-emerald-600/90 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
+                          <span className="text-[10px] font-bold text-white bg-emerald-600/90 backdrop-blur-md px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
                             {course.level}
                           </span>
                         </div>
 
                         {/* Bottom Info bar in image */}
                         <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white/90">
-                          <span className="flex items-center gap-1 font-medium">
+                          <span className="flex items-center gap-1 font-medium bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-lg">
                             <Clock className="h-3.5 w-3.5 text-brand-300" />
                             {course.duration}
                           </span>
-                          <span className="font-semibold text-amber-300 flex items-center gap-0.5">
+                          <span className="font-semibold text-amber-300 flex items-center gap-0.5 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-lg">
                             <Star className="h-3.5 w-3.5 fill-current" />
                             {course.rating}
                           </span>
@@ -402,7 +418,7 @@ export default function Courses() {
 
                       {/* Card Content */}
                       <div className="p-6 space-y-4">
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-brand dark:group-hover:text-brand-300 transition-colors">
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-snug group-hover:text-brand dark:group-hover:text-brand-300 transition-colors">
                           {course.title}
                         </h3>
 
@@ -411,14 +427,14 @@ export default function Courses() {
                         </p>
 
                         {/* Syllabus preview */}
-                        <div className="space-y-1.5 pt-1">
+                        <div className="space-y-2 pt-1">
                           <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">
                             Key Modules Covered:
                           </span>
-                          <div className="space-y-1">
+                          <div className="space-y-1.5">
                             {course.syllabus.slice(0, 3).map((item, i) => (
-                              <div key={i} className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-350">
-                                <CheckCircle className="h-3 w-3 text-brand dark:text-brand-300 shrink-0" />
+                              <div key={i} className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-350">
+                                <CheckCircle className="h-3.5 w-3.5 text-brand dark:text-brand-300 shrink-0" />
                                 <span className="truncate">{item}</span>
                               </div>
                             ))}
@@ -428,7 +444,7 @@ export default function Courses() {
                     </div>
 
                     {/* Card Footer */}
-                    <div className="border-t border-slate-100 dark:border-slate-800/80 px-6 py-4 bg-slate-50/60 dark:bg-slate-900/40 flex items-center justify-between gap-3">
+                    <div className="border-t border-slate-100 dark:border-slate-800/80 px-6 py-4 bg-slate-50/50 dark:bg-slate-900/40 flex items-center justify-between gap-3">
                       <div>
                         <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">
                           Tuition Fee
@@ -441,14 +457,14 @@ export default function Courses() {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => setActiveCourseModal(course)}
-                          className="bg-brand hover:bg-brand-800 active:bg-brand-950 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-1"
+                          className="bg-gradient-to-r from-brand to-brand-800 hover:from-brand-800 hover:to-brand-950 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md shadow-brand/20 transition-all flex items-center gap-1 cursor-pointer hover:scale-105 active:scale-95"
                         >
                           <span>Full Details</span>
                           <ChevronRight className="h-3.5 w-3.5" />
                         </button>
                         <Link
                           to={`/contact?course=${encodeURIComponent(course.title)}`}
-                          className="border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold px-3 py-2.5 rounded-xl transition-colors"
+                          className="border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold px-3 py-2.5 rounded-xl transition-all"
                           title="Direct Admissions Inquiry"
                         >
                           Inquire
@@ -467,21 +483,22 @@ export default function Courses() {
           <div className="space-y-8" id="course-offers">
             
             {/* Combo Banner Intro */}
-            <div className="bg-gradient-to-r from-brand-950 via-slate-900 to-brand-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-              <div className="space-y-2 text-center md:text-left">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-950 via-[#0d1326] to-slate-950 text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl border border-slate-800/80">
+              <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-brand/20 blur-3xl pointer-events-none" />
+              <div className="space-y-2 text-center md:text-left relative z-10">
                 <span className="text-xs font-bold text-amber-300 uppercase tracking-widest flex items-center gap-1.5 justify-center md:justify-start">
                   <BadgePercent className="h-4 w-4" /> Official 2026 CLIC Campus Combo Pricing
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black">
+                <h3 className="text-2xl sm:text-3xl font-black">
                   Bundle 2 or 3 Diplomas & Save Up to Rs. 25,000/=
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 font-light max-w-xl">
+                <p className="text-xs sm:text-sm text-slate-300 font-light max-w-xl leading-relaxed">
                   Enrolling in dual or triple course packages provides complete dual-domain fluency at heavily discounted rates.
                 </p>
               </div>
               <Link
                 to="/contact?course=Combo%20Discount%20Inquiry"
-                className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-lg transition-all shrink-0"
+                className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-lg transition-all shrink-0 hover:scale-105 active:scale-95 relative z-10"
               >
                 Inquire For Any Combo
               </Link>
@@ -496,31 +513,32 @@ export default function Courses() {
                   <motion.div
                     key={offer.id}
                     layout
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: idx * 0.04 }}
-                    className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-3xl shadow-xs hover:shadow-xl hover:shadow-brand/5 group transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                    whileHover={{ y: -6 }}
+                    className="card-premium rounded-3xl overflow-hidden group flex flex-col justify-between"
                   >
-                    <div className="p-5 sm:p-6 space-y-4">
+                    <div className="p-6 space-y-4">
                       {/* Badge row */}
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1">
+                        <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           Active Intake
                         </span>
-                        <span className="text-[10px] font-extrabold text-white bg-brand px-2.5 py-1 rounded-full">
+                        <span className="text-[10px] font-black text-white bg-gradient-to-r from-brand to-brand-800 px-3 py-1 rounded-full shadow-md shadow-brand/20">
                           {discountPct}% OFF
                         </span>
                       </div>
 
                       <div>
-                        <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-0.5">
+                        <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1">
                           Course Combination:
                         </p>
-                        <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug group-hover:text-brand dark:group-hover:text-brand-300 transition-colors">
+                        <h3 className="text-lg font-extrabold text-slate-900 dark:text-white leading-snug group-hover:text-brand dark:group-hover:text-brand-300 transition-colors">
                           {offer.courses}
                         </h3>
-                        <p className="text-xs text-brand dark:text-brand-300 font-semibold mt-0.5">
+                        <p className="text-xs text-brand dark:text-brand-300 font-semibold mt-1">
                           {offer.offerTitle}
                         </p>
                       </div>
@@ -558,14 +576,14 @@ export default function Courses() {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: 'auto' }}
                             exit={{ opacity: 0, height: 0 }}
-                            className="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-2.5 overflow-hidden"
+                            className="border-t border-slate-100 dark:border-slate-800 pt-3 space-y-3 overflow-hidden"
                           >
                             <p className="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed">
                               {offer.desc}
                             </p>
                             <Link
                               to={`/contact?course=${encodeURIComponent(offer.courses)}`}
-                              className="w-full bg-brand hover:bg-brand-800 text-white text-center font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1 transition-colors"
+                              className="btn-primary w-full text-center text-xs flex items-center justify-center gap-1"
                             >
                               <span>Inquire About This Offer</span>
                               <ChevronRight className="h-3.5 w-3.5" />
@@ -576,13 +594,13 @@ export default function Courses() {
                     </div>
 
                     {/* Toggle expand button */}
-                    <div className="border-t border-slate-100 dark:border-slate-800/80 px-5 sm:px-6 py-3 bg-slate-50/50 dark:bg-slate-900/40">
+                    <div className="border-t border-slate-100 dark:border-slate-800/80 px-6 py-3.5 bg-slate-50/50 dark:bg-slate-900/40">
                       <button
                         onClick={() => setActiveOfferModal(isExpanded ? null : offer.id)}
-                        className="w-full flex items-center justify-between text-xs font-bold text-brand dark:text-brand-300"
+                        className="w-full flex items-center justify-between text-xs font-bold text-brand dark:text-brand-300 cursor-pointer"
                       >
                         <span>{isExpanded ? 'Hide Offer Details' : 'View Offer Details'}</span>
-                        <ChevronRight className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
+                        <ChevronRight className={`h-4 w-4 transition-transform duration-300 ${isExpanded ? 'rotate-90' : ''}`} />
                       </button>
                     </div>
                   </motion.div>
@@ -604,7 +622,7 @@ export default function Courses() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveCourseModal(null)}
-              className="fixed inset-0 bg-slate-950/75 backdrop-blur-md"
+              className="fixed inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"
             />
 
             {/* Modal Box */}
@@ -618,7 +636,7 @@ export default function Courses() {
               {/* Close Button */}
               <button
                 onClick={() => setActiveCourseModal(null)}
-                className="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 p-2 rounded-xl transition-colors"
+                className="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 p-2.5 rounded-xl transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />
@@ -629,7 +647,7 @@ export default function Courses() {
                 {/* Header */}
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[10px] font-bold text-brand bg-brand/5 dark:bg-brand/10 dark:text-brand-300 border border-brand-500/10 px-3 py-1 rounded-full uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-brand bg-brand/5 dark:bg-brand/10 dark:text-brand-300 border border-brand-500/15 px-3 py-1 rounded-full uppercase tracking-wider">
                       {activeCourseModal.dept}
                     </span>
                     <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 px-3 py-1 rounded-full uppercase tracking-wider">
@@ -640,19 +658,19 @@ export default function Courses() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white leading-tight">
+                  <h3 className="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white leading-tight">
                     {activeCourseModal.title}
                   </h3>
                 </div>
 
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-light">
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-light">
                   {activeCourseModal.fullOverview || activeCourseModal.desc}
                 </p>
 
                 {/* Course Metadata Specs */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl">
                   <div className="flex items-center gap-3.5">
-                    <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-2.5 rounded-xl">
+                    <div className="bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 p-3 rounded-xl">
                       <Clock className="h-5 w-5" />
                     </div>
                     <div>
@@ -666,7 +684,7 @@ export default function Courses() {
                   </div>
 
                   <div className="flex items-center gap-3.5">
-                    <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-2.5 rounded-xl">
+                    <div className="bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 p-3 rounded-xl">
                       <Banknote className="h-5 w-5" />
                     </div>
                     <div>
@@ -680,7 +698,7 @@ export default function Courses() {
                   </div>
 
                   <div className="flex items-center gap-3.5">
-                    <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-2.5 rounded-xl">
+                    <div className="bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 p-3 rounded-xl">
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
@@ -694,7 +712,7 @@ export default function Courses() {
                   </div>
 
                   <div className="flex items-center gap-3.5">
-                    <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-2.5 rounded-xl">
+                    <div className="bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 p-3 rounded-xl">
                       <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>
@@ -717,7 +735,7 @@ export default function Courses() {
                     {activeCourseModal.syllabus.map((item, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium"
+                        className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium"
                       >
                         <Award className="h-4 w-4 text-brand dark:text-brand-300 shrink-0" />
                         <span>{item}</span>
@@ -749,7 +767,7 @@ export default function Courses() {
                         key={idx}
                         className="flex items-start gap-3 bg-slate-50 dark:bg-slate-950/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800/60"
                       >
-                        <div className="h-13 w-13 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
+                        <div className="h-12 w-12 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
                           {lec.image ? (
                             <img src={lec.image} alt={lec.name} className="h-full w-full object-cover" />
                           ) : (
@@ -778,14 +796,14 @@ export default function Courses() {
                 <div className="border-t border-slate-100 dark:border-slate-800 pt-6 flex items-center justify-between gap-4">
                   <button
                     onClick={() => setActiveCourseModal(null)}
-                    className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700"
+                    className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 cursor-pointer"
                   >
                     Back to Catalog
                   </button>
                   <Link
                     to={`/contact?course=${encodeURIComponent(activeCourseModal.title)}`}
                     onClick={() => setActiveCourseModal(null)}
-                    className="bg-brand hover:bg-brand-800 text-white text-center font-bold px-6 py-3.5 rounded-2xl shadow-md transition-colors text-xs flex items-center gap-1.5"
+                    className="btn-primary text-xs flex items-center gap-1.5"
                   >
                     <span>Inquire / Enroll In Course</span>
                     <ChevronRight className="h-4 w-4" />

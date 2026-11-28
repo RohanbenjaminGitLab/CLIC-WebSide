@@ -10,7 +10,6 @@ export default function Navbar({ isDark, toggleTheme }) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const location = useLocation();
 
-  // Scroll handler for background elevation
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -19,7 +18,6 @@ export default function Navbar({ isDark, toggleTheme }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Keyboard shortcut Ctrl+K or / to open search
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
@@ -27,6 +25,7 @@ export default function Navbar({ isDark, toggleTheme }) {
         setIsSearchOpen(true);
       } else if (e.key === 'Escape') {
         setIsSearchOpen(false);
+        setIsOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -48,23 +47,25 @@ export default function Navbar({ isDark, toggleTheme }) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-        {/* 1. Institutional Top Utility Bar (Hidden when scrolled deeply on mobile for screen economy) */}
-        <div className={`bg-brand-950 text-white/90 text-[11px] sm:text-xs transition-all duration-300 border-b border-white/10 ${
-          isScrolled ? 'hidden md:block py-1.5' : 'py-2'
+      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+
+        {/* ── 1. Premium Institutional Top Bar ── */}
+        <div className={`bg-gradient-to-r from-brand-950 via-brand-900 to-slate-900 text-white/90 text-[10px] sm:text-xs transition-all duration-400 border-b border-white/[0.07] ${
+          isScrolled ? 'hidden md:block py-1.5' : 'py-1.5 sm:py-2'
         }`}>
-          <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between">
-            {/* Left Notice: Admissions Open & Campus Location */}
-            <div className="flex items-center gap-3 sm:gap-5">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-400">
+          <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-3 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-2 overflow-hidden">
+
+            {/* Left: Admissions + Location */}
+            <div className="flex items-center gap-2 sm:gap-5 truncate">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-400 shrink-0">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <span>Admissions 2026 Intake Open</span>
+                <span>Admissions 2026 Open</span>
               </span>
 
-              <span className="hidden sm:inline text-white/30">•</span>
+              <span className="hidden sm:inline text-white/25">•</span>
 
               <a
                 href="https://www.google.com/maps/search/?api=1&query=7.2157778,81.8491944"
@@ -78,33 +79,21 @@ export default function Navbar({ isDark, toggleTheme }) {
               </a>
             </div>
 
-            {/* Right Contact Details & Quick Links */}
-            <div className="flex items-center gap-4">
-              <a
-                href="tel:+94777635657"
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors font-medium"
-              >
+            {/* Right: Contact Info */}
+            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+              <a href="tel:+94777635657" className="inline-flex items-center gap-1 hover:text-white transition-colors font-medium">
                 <Phone className="h-3 w-3 text-brand-300 shrink-0" />
-                <span>+94 77 763 5657</span>
+                <span className="hidden xs:inline">+94 77 763 5657</span>
+                <span className="xs:hidden">Call Desk</span>
               </a>
-
-              <span className="hidden md:inline text-white/30">•</span>
-
-              <a
-                href="https://wa.me/94777635657"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden md:inline-flex items-center gap-1 hover:text-emerald-400 transition-colors"
-              >
+              <span className="hidden md:inline text-white/25">•</span>
+              <a href="https://wa.me/94777635657" target="_blank" rel="noopener noreferrer"
+                className="hidden md:inline-flex items-center gap-1 hover:text-emerald-400 transition-colors">
                 <span>WhatsApp Desk</span>
               </a>
-
-              <span className="hidden lg:inline text-white/30">•</span>
-
-              <Link
-                to="/courses#course-offers"
-                className="hidden lg:inline-flex items-center gap-1 text-brand-300 hover:text-white font-bold"
-              >
+              <span className="hidden lg:inline text-white/25">•</span>
+              <Link to="/courses#course-offers"
+                className="hidden lg:inline-flex items-center gap-1 text-brand-300 hover:text-white font-bold transition-colors">
                 <Sparkles className="h-3 w-3" />
                 <span>Combo Offers (Save up to Rs. 25k)</span>
               </Link>
@@ -112,65 +101,68 @@ export default function Navbar({ isDark, toggleTheme }) {
           </div>
         </div>
 
-        {/* 2. Primary Glassmorphic Main Navigation */}
-        <div
-          className={`transition-all duration-300 ${
-            isScrolled
-              ? 'glass-navbar-light dark:glass-navbar-dark shadow-md py-2.5 sm:py-3'
-              : 'bg-white/90 dark:bg-slate-950/90 backdrop-blur-md py-3 sm:py-3.5 border-b border-slate-100/70 dark:border-slate-800/70'
-          }`}
-        >
+        {/* ── 2. Premium Main Navigation ── */}
+        <div className={`transition-all duration-500 ${
+          isScrolled
+            ? 'glass-navbar-light dark:glass-navbar-dark shadow-lg shadow-black/5 dark:shadow-black/20 py-2.5 sm:py-3'
+            : 'bg-white/92 dark:bg-[#060912]/92 backdrop-blur-md py-3 sm:py-3.5 border-b border-slate-100/70 dark:border-white/[0.05]'
+        }`}>
           <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-            <div className="flex items-center justify-between">
-              
-              {/* Logo & Brand Identity */}
+            <div className="flex items-center justify-between gap-4">
+
+              {/* Logo & Brand */}
               <Link
                 to="/"
                 onClick={handleLinkClick}
-                className="flex items-center gap-3 group focus-visible:rounded-xl"
+                className="flex items-center gap-2 sm:gap-3 group focus-visible:rounded-xl shrink-0"
                 aria-label="CLIC Campus Homepage"
               >
                 <div className="relative">
+                  <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-brand-500/30 to-brand-800/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm" />
                   <img
                     src="/CLIClogo.jpeg"
                     alt="CLIC Campus Crest"
                     width={48}
                     height={48}
-                    className="h-11 w-11 sm:h-12 sm:w-12 object-cover rounded-full border-2 border-brand dark:border-brand-400 shadow-md p-0.5 bg-white transition-transform duration-300 group-hover:scale-105"
+                    className="relative h-9 w-9 sm:h-11 sm:w-11 md:h-12 md:w-12 object-cover rounded-full border-2 border-brand dark:border-brand-500 shadow-md p-0.5 bg-white transition-all duration-300 group-hover:scale-105 group-hover:shadow-brand/30 group-hover:shadow-lg"
                   />
-                  <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900" title="Institution Online" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#060912]" title="Institution Online" />
                 </div>
 
                 <div className="flex flex-col">
-                  <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white group-hover:text-brand dark:group-hover:text-brand-300 transition-colors leading-tight font-sans">
+                  <span className="text-sm xs:text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white group-hover:text-brand dark:group-hover:text-brand-300 transition-colors leading-tight font-sans">
                     CLIC <span className="text-brand dark:text-brand-400">CAMPUS</span>
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-slate-400 dark:text-slate-400 uppercase -mt-0.5">
+                  <span className="text-[9px] xs:text-[10px] sm:text-[11px] font-bold tracking-[0.14em] sm:tracking-[0.18em] text-slate-400 dark:text-slate-500 uppercase -mt-0.5">
                     Academic Hub • Akkaripattu
                   </span>
                 </div>
               </Link>
 
-              {/* Desktop Navigation Links */}
-              <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 bg-slate-100/80 dark:bg-slate-900/80 p-1.5 rounded-2xl border border-slate-200/70 dark:border-slate-800/70" aria-label="Main Navigation">
+              {/* Desktop Navigation */}
+              <nav
+                className="hidden xl:flex items-center flex-nowrap shrink-0 gap-1 xl:gap-1.5 bg-slate-100/70 dark:bg-white/[0.04] p-1.5 rounded-2xl border border-slate-200/60 dark:border-white/[0.06]"
+                aria-label="Main Navigation"
+              >
                 {navLinks.map((link) => {
                   const isActive = location.pathname === link.path;
                   return (
                     <Link
                       key={link.name}
                       to={link.path}
-                      className={`relative px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                      className={`relative px-3.5 xl:px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-250 whitespace-nowrap select-none flex items-center justify-center min-w-max ${
                         isActive
                           ? 'text-white font-bold'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-800/70'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/[0.07]'
                       }`}
                     >
-                      <span className="relative z-10">{link.name}</span>
+                      <span className="relative z-10 whitespace-nowrap">{link.name}</span>
                       {isActive && (
                         <motion.div
                           layoutId="activeNavPill"
-                          className="absolute inset-0 bg-brand rounded-xl shadow-xs"
-                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                          className="absolute inset-0 bg-gradient-to-br from-brand to-brand-800 rounded-xl shadow-sm"
+                          style={{ boxShadow: '0 2px 12px -2px rgba(101, 22, 49, 0.4)' }}
+                          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                         />
                       )}
                     </Link>
@@ -178,157 +170,170 @@ export default function Navbar({ isDark, toggleTheme }) {
                 })}
               </nav>
 
-              {/* Right Action Items */}
-              <div className="hidden lg:flex items-center gap-2.5">
-                {/* Search Courses Trigger Button */}
-                <button
+              {/* Desktop Action Buttons */}
+              <div className="hidden xl:flex items-center shrink-0 gap-2 xl:gap-2.5">
+
+                {/* Search Trigger */}
+                <motion.button
                   onClick={() => setIsSearchOpen(true)}
                   type="button"
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-500 dark:text-slate-400 transition-all text-xs font-semibold"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.07] text-slate-500 dark:text-slate-400 transition-all text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                   aria-label="Search Courses"
                 >
-                  <Search className="h-4 w-4 text-brand dark:text-brand-300" />
-                  <span>Search Courses</span>
-                  <kbd className="hidden xl:inline px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-[10px] text-slate-400 font-mono">⌘K</kbd>
-                </button>
+                  <Search className="h-4 w-4 text-brand dark:text-brand-300 shrink-0" />
+                  <span className="whitespace-nowrap">Search Courses</span>
+                  <kbd className="hidden 2xl:inline px-1.5 py-0.5 bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded text-[10px] text-slate-400 font-mono">⌘K</kbd>
+                </motion.button>
 
-                {/* Theme Toggle Button */}
-                <button
+                {/* Theme Toggle */}
+                <motion.button
                   onClick={toggleTheme}
                   type="button"
-                  className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-650 dark:text-slate-300 transition-all duration-200"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="p-2.5 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 transition-all duration-200 shrink-0 cursor-pointer"
                   aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-                  title={isDark ? "Switch to light mode" : "Switch to dark mode"}
                 >
                   {isDark ? (
                     <Sun className="h-4 w-4 text-amber-400" />
                   ) : (
                     <Moon className="h-4 w-4 text-brand" />
                   )}
-                </button>
+                </motion.button>
 
-                {/* Direct Admissions / Inquire CTA */}
-                <Link
-                  to="/contact"
-                  className="bg-brand hover:bg-brand-800 active:bg-brand-950 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm hover:shadow-brand/20 transition-all duration-200 flex items-center gap-2 group"
-                >
-                  <GraduationCap className="h-4 w-4" />
-                  <span>Inquire Now</span>
-                  <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
+                {/* CTA Button */}
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="shrink-0">
+                  <Link
+                    to="/contact"
+                    className="relative overflow-hidden bg-gradient-to-br from-brand to-brand-800 hover:from-brand-800 hover:to-brand-950 text-white text-xs sm:text-sm font-bold px-4 xl:px-5 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2 group whitespace-nowrap shrink-0"
+                    style={{ boxShadow: '0 4px 15px -3px rgba(101, 22, 49, 0.4)' }}
+                  >
+                    {/* Shine sweep */}
+                    <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                    <GraduationCap className="h-4 w-4 relative z-10 shrink-0" />
+                    <span className="relative z-10 whitespace-nowrap">Inquire Now</span>
+                    <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform relative z-10 shrink-0" />
+                  </Link>
+                </motion.div>
               </div>
 
-              {/* Mobile Right Controls */}
-              <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
-                {/* Search Button for Mobile */}
+              {/* Mobile / Tablet Controls (Up to xl breakpoint) */}
+              <div className="flex items-center gap-1.5 sm:gap-2 xl:hidden shrink-0">
                 <button
                   onClick={() => setIsSearchOpen(true)}
                   type="button"
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300"
+                  className="p-2.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 transition-colors"
                   aria-label="Search"
                 >
                   <Search className="h-4.5 w-4.5 text-brand dark:text-brand-300" />
                 </button>
 
-                {/* Theme Toggle */}
                 <button
                   onClick={toggleTheme}
                   type="button"
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+                  className="p-2.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 transition-colors"
                   aria-label="Toggle Theme"
                 >
                   {isDark ? <Sun className="h-4.5 w-4.5 text-amber-400" /> : <Moon className="h-4.5 w-4.5 text-brand" />}
                 </button>
 
-                {/* Mobile Menu Toggle Button */}
                 <button
                   onClick={() => setIsOpen(!isOpen)}
                   type="button"
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors"
+                  className="p-2.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 transition-colors"
                   aria-label={isOpen ? "Close main menu" : "Open main menu"}
                   aria-expanded={isOpen}
                 >
-                  {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                  <AnimatePresence mode="wait" initial={false}>
+                    {isOpen ? (
+                      <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
+                        <X className="h-5 w-5" />
+                      </motion.div>
+                    ) : (
+                      <motion.div key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
+                        <Menu className="h-5 w-5" />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 3. Mobile Off-Canvas Drawer */}
+        {/* ── 3. Mobile Slide-Down Drawer ── */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl shadow-2xl overflow-hidden"
+              transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+              className="xl:hidden border-t border-slate-100/70 dark:border-white/[0.05] bg-white/97 dark:bg-[#070b1a]/97 backdrop-blur-2xl shadow-2xl shadow-black/10 dark:shadow-black/50 overflow-hidden"
             >
               <div className="px-4 pt-3 pb-6 space-y-4 max-h-[82svh] overflow-y-auto">
-                {/* Search Bar in Mobile Drawer */}
+
+                {/* Mobile Search Bar */}
                 <div
-                  onClick={() => {
-                    setIsOpen(false);
-                    setIsSearchOpen(true);
-                  }}
-                  className="p-3 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-2.5 text-slate-400 text-xs font-medium cursor-pointer"
+                  onClick={() => { setIsOpen(false); setIsSearchOpen(true); }}
+                  className="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.07] flex items-center gap-2.5 text-slate-400 text-xs font-medium cursor-pointer hover:border-brand/30 transition-colors"
                 >
                   <Search className="h-4 w-4 text-brand dark:text-brand-300" />
                   <span>Search all courses & diplomas...</span>
                 </div>
 
-                {/* Nav Links */}
-                <div className="space-y-1">
-                  {navLinks.map((link) => {
+                {/* Mobile Nav Links */}
+                <div className="space-y-1.5">
+                  {navLinks.map((link, idx) => {
                     const isActive = location.pathname === link.path;
                     return (
-                      <Link
+                      <motion.div
                         key={link.name}
-                        to={link.path}
-                        onClick={handleLinkClick}
-                        className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
-                          isActive
-                            ? 'bg-brand text-white font-bold shadow-sm'
-                            : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900'
-                        }`}
+                        initial={{ opacity: 0, x: -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.04 }}
                       >
-                        <span>{link.name}</span>
-                        {isActive && <ChevronRight className="h-4 w-4" />}
-                      </Link>
+                        <Link
+                          to={link.path}
+                          onClick={handleLinkClick}
+                          className={`flex items-center justify-between px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all duration-200 ${
+                            isActive
+                              ? 'bg-gradient-to-br from-brand to-brand-800 text-white font-bold shadow-sm'
+                              : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-brand dark:hover:text-brand-300'
+                          }`}
+                        >
+                          <span>{link.name}</span>
+                          {isActive && <ChevronRight className="h-4 w-4" />}
+                        </Link>
+                      </motion.div>
                     );
                   })}
                 </div>
 
-                {/* Mobile CTA & Quick Info */}
-                <div className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+                {/* Mobile CTA & Contact */}
+                <div className="border-t border-slate-100 dark:border-white/[0.05] pt-4 space-y-3">
                   <Link
                     to="/contact"
                     onClick={handleLinkClick}
-                    className="w-full bg-brand hover:bg-brand-900 text-white text-center font-bold py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 text-sm"
+                    className="w-full bg-gradient-to-br from-brand to-brand-800 hover:from-brand-800 hover:to-brand-950 text-white text-center font-bold py-3.5 rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm"
                   >
                     <GraduationCap className="h-4 w-4" />
                     <span>Inquire Now</span>
                   </Link>
 
-                  <div className="p-3.5 rounded-2xl bg-brand-50/60 dark:bg-slate-900 border border-brand-100 dark:border-slate-800 text-center space-y-1.5">
+                  <div className="p-4 rounded-2xl bg-brand-50/50 dark:bg-white/[0.03] border border-brand-100/60 dark:border-white/[0.05] text-center space-y-2">
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Admissions Desk • Sagama Road, Akkaripattu
                     </p>
                     <div className="flex items-center justify-center gap-3">
-                      <a
-                        href="tel:+94777635657"
-                        className="text-xs font-bold text-brand dark:text-brand-300 hover:underline inline-flex items-center gap-1"
-                      >
+                      <a href="tel:+94777635657" className="text-xs font-bold text-brand dark:text-brand-300 hover:underline inline-flex items-center gap-1">
                         <Phone className="h-3 w-3" /> 077 763 5657
                       </a>
-                      <span className="text-slate-300">•</span>
-                      <a
-                        href="https://wa.me/94777635657"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
-                      >
+                      <span className="text-slate-300 dark:text-white/20">•</span>
+                      <a href="https://wa.me/94777635657" target="_blank" rel="noopener noreferrer"
+                        className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
                         WhatsApp
                       </a>
                     </div>

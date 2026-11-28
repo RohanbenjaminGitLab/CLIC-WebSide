@@ -113,34 +113,53 @@ export default function Services() {
   );
 
   return (
-    <div className="w-full flex-grow pt-20 sm:pt-24 bg-white dark:bg-slate-950 transition-colors">
-      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-10 sm:py-12">
+    <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#060912] transition-colors relative overflow-hidden">
+      {/* Ambient background decoration */}
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-brand-900/10 dark:bg-brand-950/20 blur-[130px] rounded-full pointer-events-none -z-10" />
+
+      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-10 sm:py-14">
         
         {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="text-brand dark:text-brand-300 text-xs sm:text-sm font-bold uppercase tracking-widest bg-brand/5 dark:bg-brand/10 px-3 py-1 rounded-full inline-flex items-center gap-1.5">
-            <Sparkles className="h-4 w-4 text-brand dark:text-brand-300" />
-            Campus Life & Welfare
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <span className="section-badge inline-flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-brand dark:text-brand-300" />
+              Campus Life & Welfare
+            </span>
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]"
+          >
             Comprehensive <br />
-            <span className="text-brand dark:text-brand-300">Student Services</span>
-          </h1>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-light leading-relaxed">
+            <span className="text-gradient-brand">Student Services</span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-sm sm:text-base md:text-lg text-slate-500 dark:text-slate-400 font-light leading-relaxed max-w-2xl mx-auto"
+          >
             We provide a world-class supportive ecosystem covering 24/7 library archives, comfortable residence halls, career placement centers, and wellness counseling.
-          </p>
+          </motion.p>
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-14">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedTab(cat)}
-              className={`text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl border transition-all duration-300 ${
+              className={`text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl border transition-all duration-300 cursor-pointer ${
                 selectedTab === cat
-                  ? 'bg-brand border-brand text-white shadow-md shadow-brand/10'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-slate-800'
+                  ? 'bg-gradient-to-r from-brand to-brand-800 border-brand text-white shadow-lg shadow-brand/25 scale-105'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-brand/40'
               }`}
             >
               {cat}
@@ -148,8 +167,8 @@ export default function Services() {
           ))}
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+        {/* Services Grid (Bento style) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
           <AnimatePresence>
             {filteredServices.map((service) => {
               const IconComponent = service.icon;
@@ -161,12 +180,13 @@ export default function Services() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl shadow-sm hover:shadow-lg dark:hover:shadow-brand/5 group transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                  whileHover={{ y: -6 }}
+                  className="card-premium rounded-3xl group flex flex-col justify-between overflow-hidden"
                 >
                   <div className="p-8 space-y-5">
                     {/* Icon & Category Tag */}
                     <div className="flex items-center justify-between">
-                      <div className="bg-brand/5 dark:bg-brand-950/40 text-brand dark:text-brand-300 p-3.5 rounded-2xl group-hover:bg-brand group-hover:text-white transition-colors duration-300">
+                      <div className="bg-gradient-to-br from-brand/10 to-brand/5 dark:from-brand-950/60 dark:to-brand-900/20 text-brand dark:text-brand-300 p-4 rounded-2xl group-hover:bg-brand group-hover:text-white transition-colors duration-300 border border-brand/15 shadow-sm">
                         <IconComponent className="h-6 w-6" />
                       </div>
                       <span className="text-[10px] font-bold text-brand bg-brand/5 dark:bg-brand/10 dark:text-brand-300 border border-brand/20 px-3 py-1 rounded-full uppercase tracking-wider">
@@ -185,7 +205,7 @@ export default function Services() {
                     </div>
 
                     {/* Quick Specs */}
-                    <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
                       <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                         <Clock className="h-3.5 w-3.5 text-brand shrink-0" />
                         <span>{service.timing}</span>
@@ -198,15 +218,15 @@ export default function Services() {
                   </div>
 
                   {/* Card Action */}
-                  <div className="border-t border-slate-100 dark:border-slate-800 px-8 py-4 bg-brand-50/20 dark:bg-slate-900/40 flex items-center justify-between">
+                  <div className="border-t border-slate-100 dark:border-slate-800/80 px-8 py-4 bg-slate-50/50 dark:bg-slate-900/40 flex items-center justify-between">
                     <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                       Available to all scholars
                     </span>
                     <button
                       onClick={() => setActiveModal(service)}
-                      className="text-xs font-bold text-brand dark:text-brand-300 flex items-center gap-1 hover:gap-1.5 transition-all group/btn"
+                      className="text-xs font-bold text-brand dark:text-brand-300 flex items-center gap-1 hover:gap-1.5 transition-all group/btn cursor-pointer"
                     >
-                      View Details
+                      <span>View Details</span>
                       <ChevronRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
                     </button>
                   </div>
@@ -217,17 +237,20 @@ export default function Services() {
         </div>
 
         {/* Quick Inquiry Callout Banner */}
-        <section className="bg-brand text-white rounded-3xl p-6 sm:p-8 lg:p-12 shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-brand-600/30 blur-3xl pointer-events-none" />
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-950 via-[#0d1326] to-slate-950 border border-slate-800/80 text-white p-8 sm:p-12 lg:p-14 shadow-2xl">
+          <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-brand-600/20 blur-3xl pointer-events-none" />
           <div className="relative z-10 max-w-2xl space-y-4">
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold">Need Help or Service Assistance?</h3>
-            <p className="text-sm sm:text-base text-brand-100 font-light leading-relaxed">
+            <span className="section-badge text-white">
+              Student Helpdesk
+            </span>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">Need Help or Service Assistance?</h3>
+            <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
               Our Student Support Helpdesk is available daily to answer questions regarding hostel allocations, library access cards, scholarship waivers, and career counseling slots.
             </p>
             <div className="pt-2 flex flex-wrap gap-3 sm:gap-4">
               <Link
                 to="/contact"
-                className="bg-white text-brand hover:bg-slate-100 font-bold px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl shadow-md transition-colors text-sm"
+                className="btn-primary"
               >
                 Contact Student Helpdesk
               </Link>
@@ -246,7 +269,7 @@ export default function Services() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveModal(null)}
-              className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"
+              className="fixed inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"
             />
 
             <motion.div
@@ -254,11 +277,11 @@ export default function Services() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 30 }}
               transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-              className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-5 sm:p-8 z-10 border border-slate-100 dark:border-slate-800 overflow-hidden my-auto"
+              className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-6 sm:p-8 z-10 border border-slate-200 dark:border-slate-800 overflow-hidden my-auto"
             >
               <button
                 onClick={() => setActiveModal(null)}
-                className="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 p-2 rounded-xl transition-colors"
+                className="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 p-2.5 rounded-xl transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />
@@ -266,7 +289,7 @@ export default function Services() {
 
               <div className="space-y-6 max-h-[75vh] sm:max-h-[80vh] overflow-y-auto pr-1">
                 <div className="flex items-center gap-3">
-                  <div className="bg-brand/5 text-brand dark:text-brand-300 p-3 rounded-2xl">
+                  <div className="bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 p-3.5 rounded-2xl border border-brand/20">
                     {(() => {
                       const ModalIcon = activeModal.icon;
                       return <ModalIcon className="h-6 w-6" />;
@@ -276,17 +299,17 @@ export default function Services() {
                     <span className="text-[10px] font-bold text-brand uppercase tracking-wider block">
                       {activeModal.category}
                     </span>
-                    <h3 className="text-xl font-bold text-slate-950 dark:text-white">
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">
                       {activeModal.title}
                     </h3>
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-light">
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-light">
                   {activeModal.fullDesc}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white dark:bg-slate-950 border border-slate-100 dark:border-slate-800 p-4 rounded-2xl">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
                   <div className="flex items-center gap-3">
                     <Clock className="h-5 w-5 text-brand shrink-0" />
                     <div>
@@ -319,16 +342,16 @@ export default function Services() {
                 <div className="border-t border-slate-100 dark:border-slate-800 pt-6 flex items-center justify-between gap-4">
                   <button
                     onClick={() => setActiveModal(null)}
-                    className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700"
+                    className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 cursor-pointer"
                   >
                     Close Window
                   </button>
                   <Link
                     to="/contact"
                     onClick={() => setActiveModal(null)}
-                    className="bg-brand hover:bg-brand-950 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-colors text-xs flex items-center gap-1"
+                    className="btn-primary text-xs flex items-center gap-1"
                   >
-                    Inquire About This Service
+                    <span>Inquire About This Service</span>
                     <ChevronRight className="h-4 w-4" />
                   </Link>
                 </div>
