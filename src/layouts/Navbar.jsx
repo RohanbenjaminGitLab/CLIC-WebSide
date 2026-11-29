@@ -141,7 +141,7 @@ export default function Navbar({ isDark, toggleTheme }) {
 
               {/* Desktop Navigation */}
               <nav
-                className="hidden xl:flex items-center flex-nowrap shrink-0 gap-1 xl:gap-1.5 bg-slate-100/70 dark:bg-white/[0.04] p-1.5 rounded-2xl border border-slate-200/60 dark:border-white/[0.06]"
+                className="hidden xl:flex items-center flex-nowrap shrink-0 gap-1 xl:gap-2 bg-slate-100/70 dark:bg-white/[0.04] p-1.5 rounded-2xl border border-slate-200/60 dark:border-white/[0.06]"
                 aria-label="Main Navigation"
               >
                 {navLinks.map((link) => {
@@ -150,13 +150,16 @@ export default function Navbar({ isDark, toggleTheme }) {
                     <Link
                       key={link.name}
                       to={link.path}
-                      className={`relative px-3.5 xl:px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-250 whitespace-nowrap select-none flex items-center justify-center min-w-max ${
+                      className={`relative px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-250 inline-flex items-center justify-center whitespace-nowrap min-w-max select-none leading-none ${
                         isActive
                           ? 'text-white font-bold'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/[0.07]'
                       }`}
+                      style={{ whiteSpace: 'nowrap', wordBreak: 'keep-all' }}
                     >
-                      <span className="relative z-10 whitespace-nowrap">{link.name}</span>
+                      <span className="relative z-10 whitespace-nowrap inline-block" style={{ whiteSpace: 'nowrap', wordBreak: 'keep-all' }}>
+                        {link.name}
+                      </span>
                       {isActive && (
                         <motion.div
                           layoutId="activeNavPill"

@@ -30,8 +30,6 @@
   body {
     @apply bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col;
     transition: background-color 0.4s ease, color 0.4s ease;
-    word-break: break-word;
-    overflow-wrap: break-word;
     /* Subtle mesh gradient for light mode */
     background-image: radial-gradient(at 20% 10%, hsla(345,80%,96%,0.6) 0px, transparent 50%),
                       radial-gradient(at 80% 5%, hsla(220,80%,97%,0.4) 0px, transparent 50%);
