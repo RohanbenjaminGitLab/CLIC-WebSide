@@ -69,9 +69,8 @@ function StatCard({ stat, idx }) {
   return (
     <div
       ref={ref}
-      className={`text-center space-y-2 px-2 py-1 ${
-        idx < 3 ? 'lg:border-r lg:border-slate-100 dark:lg:border-slate-800/60' : ''
-      }`}
+      className={`text-center space-y-2 px-2 py-1 ${idx < 3 ? 'lg:border-r lg:border-slate-100 dark:lg:border-slate-800/60' : ''
+        }`}
     >
       <span className="text-3xl sm:text-4xl xl:text-5xl font-black text-brand dark:text-brand-300 block tracking-tight">
         {count || stat.value}
@@ -125,19 +124,22 @@ export default function Home() {
     {
       name: 'M. Rimzan',
       role: 'Diploma in IT & Web Designing Graduate',
-      image: '/images/staff/staff-01.optimized.jpg',
+      image: '/images/staff/staff-01.webp',
+      fallbackImage: '/images/staff/staff-01.optimized.jpg',
       quote: 'The hands-on computer lab training at CLIC Campus transformed my career path. Learning web development and MS Office under experienced lecturers gave me the exact skills needed to build modern applications with confidence.'
     },
     {
       name: 'F. Aamina',
       role: 'Diploma in English Alumna',
-      image: '/images/staff/Manager1.optimized.jpg',
+      image: '/images/staff/sharuakka.webp',
+      fallbackImage: '/images/staff/sharuakka.jpeg',
       quote: 'Enrolling in the English program at CLIC Campus drastically improved my spoken fluency, public speaking, and corporate email writing. The personal feedback from the lecturers made all the difference in my interviews.'
     },
     {
       name: 'K. Sangeeth',
       role: 'Smart Combo (English + IT) Scholar',
-      image: '/images/staff/staff-02.optimized.jpg',
+      image: '/images/staff/staff-02.webp',
+      fallbackImage: '/images/staff/staff-02.optimized.jpg',
       quote: 'Taking the Smart Combo offer was the best academic decision I made. I saved Rs. 22,000 on tuition and gained dual mastery in digital computing and professional English in just 3 months.'
     }
   ];
@@ -197,14 +199,19 @@ export default function Home() {
       <section className="relative min-h-[660px] lg:min-h-[740px] w-full flex items-center justify-center overflow-hidden bg-[#06091a]">
 
         {/* Background Image */}
-        <img
-          src="/CLIClogo.webp"
-          alt="CLIC Campus Building and Academic Facility"
-          fetchPriority="high"
-          loading="eager"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-cover scale-105 pointer-events-none select-none opacity-30"
-        />
+        <picture>
+          <source srcSet="/CLIClogo.webp" type="image/webp" />
+          <img
+            src="/CLIClogo.jpeg"
+            alt="CLIC Campus Building and Academic Facility"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            width={1920}
+            height={1080}
+            className="absolute inset-0 w-full h-full object-cover scale-105 pointer-events-none select-none opacity-0"
+          />
+        </picture>
 
         {/* Gradient overlays */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#06091a]/98 via-[#06091a]/80 to-brand-950/60" />
@@ -247,7 +254,7 @@ export default function Home() {
             >
               Empowering Minds, <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-rose-300 to-amber-200">
-                Building Real Futures.
+                Building Real Futures
               </span>
             </motion.h1>
 
@@ -382,11 +389,18 @@ export default function Home() {
             {/* Visual Column */}
             <FadeInSection className="lg:col-span-5 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/80 dark:border-slate-800 group">
-                <img
-                  src="CLIClogo.webp"
-                  alt="CLIC Campus Awarding Ceremony"
-                  className="w-full h-full aspect-[4/4] object-cover group-hover:scale-105 transition-transform duration-700"
-                />
+                <picture className="w-full h-full block">
+                  <source srcSet="/CLIClogo.webp" type="image/webp" />
+                  <img
+                    src="/CLIClogo.jpeg"
+                    alt="CLIC Campus Awarding Ceremony"
+                    loading="lazy"
+                    decoding="async"
+                    width={600}
+                    height={600}
+                    className="w-full h-full aspect-[4/4] object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <span className="text-[10px] uppercase font-bold tracking-widest text-brand-300 bg-brand/30 px-2.5 py-1 rounded-full backdrop-blur-md">
@@ -504,11 +518,18 @@ export default function Home() {
                 <div>
                   {/* School Image */}
                   <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800 rounded-t-2xl">
-                    <img
-                      src={school.image}
-                      alt={school.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    <picture className="w-full h-full block">
+                      <source srcSet={school.image} type="image/webp" />
+                      <img
+                        src={school.image}
+                        alt={school.name}
+                        loading="lazy"
+                        decoding="async"
+                        width={400}
+                        height={192}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </picture>
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
                     <div className="absolute top-3.5 right-3.5">
                       <span className="text-[10px] font-bold text-white bg-brand/85 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
@@ -595,11 +616,20 @@ export default function Home() {
               >
                 <div>
                   <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800 rounded-t-2xl">
-                    <img
-                      src={course.thumbnail}
-                      alt={course.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    <picture className="w-full h-full block">
+                      {course.thumbnail.endsWith('.webp') && course.fallbackThumbnail && (
+                        <source srcSet={course.thumbnail} type="image/webp" />
+                      )}
+                      <img
+                        src={course.thumbnail}
+                        alt={course.title}
+                        loading="lazy"
+                        decoding="async"
+                        width={400}
+                        height={192}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </picture>
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
 
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
@@ -861,11 +891,18 @@ export default function Home() {
               >
                 <div>
                   <div className="relative h-52 overflow-hidden bg-slate-100 dark:bg-slate-800 rounded-t-2xl">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    <picture className="w-full h-full block">
+                      <source srcSet={item.image} type="image/webp" />
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                        width={400}
+                        height={208}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </picture>
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                     <div className="absolute top-3 left-3">
                       <span className="text-[10px] font-bold text-white bg-brand/85 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider">
@@ -941,11 +978,25 @@ export default function Home() {
                     </p>
 
                     <div className="flex items-center gap-4">
-                      <img
-                        src={testimonials[currentSlide].image}
-                        alt={testimonials[currentSlide].name}
-                        className="h-14 w-14 rounded-2xl object-cover border-2 border-brand/20 shadow-md bg-slate-100 dark:bg-slate-800"
-                      />
+                      <picture>
+                        {testimonials[currentSlide].image.endsWith('.webp') && testimonials[currentSlide].fallbackImage && (
+                          <source srcSet={testimonials[currentSlide].image} type="image/webp" />
+                        )}
+                        <img
+                          src={testimonials[currentSlide].image}
+                          alt={testimonials[currentSlide].name}
+                          loading="lazy"
+                          decoding="async"
+                          width={56}
+                          height={56}
+                          className="h-14 w-14 rounded-2xl object-cover border-2 border-brand/20 shadow-md bg-slate-100 dark:bg-slate-800"
+                          onError={(e) => {
+                            if (testimonials[currentSlide].fallbackImage && e.currentTarget.src !== testimonials[currentSlide].fallbackImage) {
+                              e.currentTarget.src = testimonials[currentSlide].fallbackImage;
+                            }
+                          }}
+                        />
+                      </picture>
                       <div>
                         <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                           {testimonials[currentSlide].name}
@@ -975,9 +1026,8 @@ export default function Home() {
                       <button
                         key={i}
                         onClick={() => setCurrentSlide(i)}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${
-                          i === currentSlide ? 'w-5 bg-brand' : 'w-1.5 bg-slate-300 dark:bg-slate-700'
-                        }`}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${i === currentSlide ? 'w-5 bg-brand' : 'w-1.5 bg-slate-300 dark:bg-slate-700'
+                          }`}
                         aria-label={`Go to slide ${i + 1}`}
                       />
                     ))}

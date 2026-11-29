@@ -45,7 +45,7 @@ export const schoolsData = [
     dept: 'English',
     code: 'SOEL',
     badge: 'High Employment Impact',
-    image: '/gallery/seminars/Akka3.webp',
+    image: '/gallery/seminars/SirEnglish.webp',
     description: 'Master spoken fluency, business correspondence, public speaking, and corporate communication for regional and international career success.',
     courseCount: 2,
     careerOutlooks: ['Corporate Communicator', 'Bilingual Executive', 'Customer Relations Specialist', 'Academic Tutor'],
@@ -57,7 +57,7 @@ export const schoolsData = [
     dept: 'Graphic Designing',
     code: 'SOCD',
     badge: 'Industry Portfolio Driven',
-    image: '/gallery/seminars/Seminar1.webp',
+    image: '/gallery/seminars/Gripic.webp',
     description: 'Master industry-standard creative suites (Adobe Photoshop, Illustrator) to produce stunning visual branding, marketing collateral, and digital media.',
     courseCount: 1,
     careerOutlooks: ['Graphic Designer', 'Brand Visualizer', 'Digital Marketing Creative', 'Freelance Visual Artist'],
@@ -116,7 +116,8 @@ export const courses = [
     reviewsCount: 184,
     intake: 'Open for 2026 Batch',
     featured: true,
-    thumbnail: '/gallery/seminars/Akka3.webp',
+    thumbnail: '/gallery/English.webp',
+    fallbackThumbnail: '/gallery/English.jpeg',
     lecturers: [
       {
         name: 'Kurunathapillai Mahathevan',
@@ -127,7 +128,8 @@ export const courses = [
       {
         name: 'Mrs. Saruja Kishanth',
         role: 'Manager & English Lecturer',
-        image: '/images/staff/Manager1.webp',
+        image: '/images/staff/sharuakka.webp',
+        fallbackImage: '/images/staff/sharuakka.jpeg',
         bio: 'Mrs. Saruja Kishanth plays a key role in coordinating the English program, supporting students with spoken fluency, writing skills, and business communication.'
       }
     ],
@@ -159,7 +161,8 @@ export const courses = [
     reviewsCount: 220,
     intake: 'Open for 2026 Batch',
     featured: true,
-    thumbnail: '/gallery/seminars/Students.webp',
+    thumbnail: '/gallery/ICT.webp',
+    fallbackThumbnail: '/gallery/ICT.jpeg',
     lecturers: [
       {
         name: 'S. Rohan Benjamin',
@@ -170,13 +173,15 @@ export const courses = [
       {
         name: 'Dayani',
         role: 'IT Lecturer',
-        image: '/Diyaniakka.jpeg',
+        image: '/Diyaniakka.webp',
+        fallbackImage: '/Diyaniakka.jpeg',
         bio: 'Dayani has over 3 years of experience in MS Office, with strong expertise across the complete Microsoft Office suite, including Word, Excel, PowerPoint, and Access, along with modern web technologies and software solutions.'
       },
       {
         name: 'Kanagarethnam Mathumitha',
         role: 'IT Lecturer',
-        image: '/Mathumitha.png',
+        image: '/Mathumitha.webp',
+        fallbackImage: '/Mathumitha.png',
         bio: 'Mathumitha has over 1 years of experience in MS Office, with strong expertise across the complete Microsoft Office suite, including Word, Excel, PowerPoint, and Access, along with modern web technologies and software solutions.'
       }
     ],
@@ -208,7 +213,8 @@ export const courses = [
     reviewsCount: 165,
     intake: 'Open for 2026 Batch',
     featured: true,
-    thumbnail: '/gallery/seminars/Seminar1.webp',
+    thumbnail: '/gallery/Grpic.webp',
+    fallbackThumbnail: '/gallery/Grpic.jpeg',
     lecturers: [
       {
         name: 'CLIC Campus Faculty',
@@ -245,7 +251,8 @@ export const courses = [
     reviewsCount: 198,
     intake: 'Open for 2026 Batch',
     featured: true,
-    thumbnail: '/gallery/seminars/seminar.webp',
+    thumbnail: '/gallery/WebDegsin.webp',
+    fallbackThumbnail: '/gallery/WebDegsin.jpeg',
     lecturers: [
       {
         name: 'S. Rohan Benjamin',
@@ -282,7 +289,8 @@ export const courses = [
     reviewsCount: 142,
     intake: 'Open for 2026 Batch',
     featured: false,
-    thumbnail: '/gallery/seminars/Seminar5.webp',
+    thumbnail: '/gallery/Singala.webp',
+    fallbackThumbnail: '/gallery/Singala.jpeg',
     lecturers: [
       {
         name: 'CLIC Campus Faculty',
@@ -319,7 +327,8 @@ export const courses = [
     reviewsCount: 180,
     intake: 'Open for 2026 Batch',
     featured: false,
-    thumbnail: '/gallery/seminars/Seminar4.webp',
+    thumbnail: '/gallery/Dipoloma.webp',
+    fallbackThumbnail: '/gallery/Dipoloma.jpeg',
     lecturers: [
       {
         name: 'S. Rohan Benjamin',

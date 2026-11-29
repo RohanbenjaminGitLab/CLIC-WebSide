@@ -396,22 +396,29 @@ export default function Footer() {
           group-hover:shadow-[0_15px_45px_rgba(143,23,61,0.45)]
         "
                 >
-                  <img
-                    src="/rohan.jpg"
-                    alt="S. Rohan Benjamin"
-                    onError={(e) => {
-                      e.currentTarget.src =
-                        "https://ui-avatars.com/api/?name=S+Rohan+Benjamin&background=8F173D&color=fff";
-                    }}
-                    className="
-            h-full w-full
-            object-cover
-            transition-transform
-            duration-700
-            ease-out
-            group-hover:scale-110
-          "
-                  />
+                  <picture>
+                    <source srcSet="/rohan.webp" type="image/webp" />
+                    <img
+                      src="/rohan.jpg"
+                      alt="S. Rohan Benjamin"
+                      loading="lazy"
+                      decoding="async"
+                      width="56"
+                      height="56"
+                      onError={(e) => {
+                        e.currentTarget.src =
+                          "https://ui-avatars.com/api/?name=S+Rohan+Benjamin&background=8F173D&color=fff";
+                      }}
+                      className="
+              h-full w-full
+              object-cover
+              transition-transform
+              duration-700
+              ease-out
+              group-hover:scale-110
+            "
+                    />
+                  </picture>
 
                   {/* Image Dark Overlay */}
                   <div

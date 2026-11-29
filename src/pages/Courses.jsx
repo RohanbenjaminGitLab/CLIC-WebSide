@@ -386,11 +386,20 @@ export default function Courses() {
                     <div>
                       {/* Image Header with Badge and Mode */}
                       <div className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-800">
-                        <img
-                          src={course.thumbnail}
-                          alt={course.title}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                        />
+                        <picture className="w-full h-full block">
+                          {course.thumbnail.endsWith('.webp') && course.fallbackThumbnail && (
+                            <source srcSet={course.thumbnail} type="image/webp" />
+                          )}
+                          <img
+                            src={course.thumbnail}
+                            alt={course.title}
+                            loading="lazy"
+                            decoding="async"
+                            width={380}
+                            height={192}
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                          />
+                        </picture>
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
                         
                         {/* Top Badges */}
@@ -769,7 +778,20 @@ export default function Courses() {
                       >
                         <div className="h-12 w-12 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
                           {lec.image ? (
-                            <img src={lec.image} alt={lec.name} className="h-full w-full object-cover" />
+                            <img
+                              src={lec.image}
+                              alt={lec.name}
+                              loading="lazy"
+                              decoding="async"
+                              width={48}
+                              height={48}
+                              className="h-full w-full object-cover"
+                              onError={(e) => {
+                                if (lec.fallbackImage && e.currentTarget.src !== lec.fallbackImage) {
+                                  e.currentTarget.src = lec.fallbackImage;
+                                }
+                              }}
+                            />
                           ) : (
                             <div className="h-full w-full flex items-center justify-center bg-brand/10 text-brand dark:text-brand-300 text-lg font-extrabold">
                               {lec.name.charAt(0)}
