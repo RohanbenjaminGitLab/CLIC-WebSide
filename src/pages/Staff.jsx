@@ -1,11 +1,200 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Users, Phone, Mail, ArrowRight, Sparkles, Check } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Users, Phone, Mail, ArrowRight, Sparkles, Check, Maximize2, X, Loader2, ImageOff, RefreshCw } from 'lucide-react';
 import { staffMembers } from '../data/staffData';
 
-// Individual Staff Card Component with robust image fallback handling
-function StaffCard({ member, index }) {
+// Reusable Staff Photo Lightbox Modal
+function StaffPhotoPreview({ selectedStaff, onClose }) {
+  const [imageLoading, setImageLoading] = useState(true);
+  const [imageError, setImageError] = useState(false);
+  const [imgSrc, setImgSrc] = useState('');
+  const imgRef = useRef(null);
+
+  // Synchronize imgSrc when selectedStaff changes
+  useEffect(() => {
+    if (selectedStaff) {
+      const initialSrc = selectedStaff.currentImage || selectedStaff.image || selectedStaff.fallbackImage;
+      setImgSrc(initialSrc);
+      setImageLoading(true);
+      setImageError(false);
+    }
+  }, [selectedStaff]);
+
+  // Handle cached image: if already loaded in browser memory, onLoad might not fire
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgSrc) {
+      if (imgRef.current.naturalWidth > 0) {
+        setImageLoading(false);
+        setImageError(false);
+      }
+    }
+  }, [imgSrc]);
+
+  // Close on Escape key and lock body scroll
+  useEffect(() => {
+    if (!selectedStaff) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedStaff, onClose]);
+
+  if (!selectedStaff) return null;
+
+  const handleImageLoad = () => {
+    setImageLoading(false);
+    setImageError(false);
+  };
+
+  const handleImageError = () => {
+    if (selectedStaff.fallbackImage && imgSrc !== selectedStaff.fallbackImage) {
+      setImgSrc(selectedStaff.fallbackImage);
+    } else {
+      setImageLoading(false);
+      setImageError(true);
+    }
+  };
+
+  const handleRetry = (e) => {
+    e.stopPropagation();
+    setImageLoading(true);
+    setImageError(false);
+    const retrySrc = selectedStaff.currentImage || selectedStaff.image || selectedStaff.fallbackImage;
+    setImgSrc('');
+    setTimeout(() => {
+      setImgSrc(retrySrc);
+    }, 50);
+  };
+
+  return (
+    <AnimatePresence>
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Profile Photo of ${selectedStaff.name}`}
+      >
+        {/* Backdrop overlay with blur */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          onClick={onClose}
+          className="fixed inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"
+        />
+
+        {/* Modal Content Container */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9, y: 15 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.9, y: 15 }}
+          transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+          className="relative z-10 max-w-lg sm:max-w-xl md:max-w-2xl w-full flex flex-col items-center pointer-events-none"
+        >
+          <div className="relative pointer-events-auto bg-slate-900/95 dark:bg-[#070b1a]/95 border border-slate-700/60 dark:border-white/[0.08] rounded-3xl overflow-hidden shadow-2xl flex flex-col w-full max-h-[90vh]">
+            
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4 bg-slate-950/80 border-b border-slate-800/80">
+              <div className="flex flex-col min-w-0 pr-3">
+                <span className="text-[10px] sm:text-xs font-bold text-brand-300 uppercase tracking-widest">
+                  {selectedStaff.designation}
+                </span>
+                <h3 className="text-sm sm:text-base font-bold text-white truncate">
+                  {selectedStaff.name}
+                </h3>
+              </div>
+
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-2 sm:p-2.5 rounded-xl bg-slate-800/80 hover:bg-brand text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 min-w-[38px] min-h-[38px] flex items-center justify-center"
+                aria-label="Close photo preview"
+                title="Close (Esc)"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Photo Viewport Area */}
+            <div
+              className="relative flex items-center justify-center p-3 sm:p-6 bg-slate-950 select-none overflow-hidden min-h-[260px] sm:min-h-[380px] md:min-h-[460px]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* 1. Loading Spinner State */}
+              {imageLoading && !imageError && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 z-10 pointer-events-none bg-slate-950/60 backdrop-blur-xs">
+                  <Loader2 className="h-8 w-8 text-brand animate-spin" />
+                  <span className="text-[11px] text-slate-400 font-medium tracking-wide">Loading photo...</span>
+                </div>
+              )}
+
+              {/* 2. Error State with Retry Button */}
+              {imageError && (
+                <div className="flex flex-col items-center justify-center text-center p-6 space-y-3 z-10 max-w-xs">
+                  <div className="p-3.5 rounded-2xl bg-brand/10 border border-brand/20 text-brand-300">
+                    <ImageOff className="h-8 w-8" />
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="text-sm font-bold text-white">Photo Unavailable</h4>
+                    <p className="text-xs text-slate-400 font-light leading-relaxed">
+                      Unable to display high-resolution profile photo.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleRetry}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-brand text-xs font-semibold text-white transition-colors cursor-pointer mt-2"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" />
+                    <span>Try Again</span>
+                  </button>
+                </div>
+              )}
+
+              {/* 3. Success Photo Display */}
+              {imgSrc && !imageError && (
+                <img
+                  ref={imgRef}
+                  src={imgSrc}
+                  alt={`${selectedStaff.name} - ${selectedStaff.designation}`}
+                  onLoad={handleImageLoad}
+                  onError={handleImageError}
+                  className={`max-w-[95vw] sm:max-w-full max-h-[60vh] sm:max-h-[68vh] md:max-h-[72vh] w-auto h-auto object-contain rounded-2xl shadow-2xl transition-opacity duration-300 ${
+                    imageLoading ? 'opacity-0' : 'opacity-100'
+                  }`}
+                />
+              )}
+            </div>
+
+            {/* Modal Footer Description */}
+            {selectedStaff.description && (
+              <div className="px-4 py-3 sm:px-6 sm:py-3.5 bg-slate-950/90 border-t border-slate-800/80">
+                <p className="text-xs text-slate-300/90 line-clamp-2 font-light leading-relaxed">
+                  {selectedStaff.description}
+                </p>
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </AnimatePresence>
+  );
+}
+
+// Individual Staff Card Component with robust image fallback handling and photo preview trigger
+function StaffCard({ member, index, onPreviewPhoto }) {
   const [imgSrc, setImgSrc] = useState(member.image);
   const [copied, setCopied] = useState(false);
 
@@ -43,19 +232,38 @@ function StaffCard({ member, index }) {
       <div className="absolute top-0 right-0 w-36 h-36 rounded-full bg-brand/10 dark:bg-brand-950/30 blur-2xl group-hover:scale-150 transition-transform duration-500 pointer-events-none" />
 
       <div>
-        {/* Profile Image & Avatar */}
-        <div className="relative mb-6 w-28 h-28 sm:w-32 sm:h-32 shrink-0">
-          <div className="absolute -inset-1 bg-gradient-to-tr from-brand to-brand-700 rounded-3xl opacity-30 group-hover:opacity-75 blur-sm transition-all duration-300" />
+        {/* Profile Image & Avatar with Interactive Zoom Trigger */}
+        <div
+          onClick={() => onPreviewPhoto({ ...member, currentImage: imgSrc })}
+          role="button"
+          tabIndex={0}
+          aria-label={`View full-size photo of ${member.name}`}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onPreviewPhoto({ ...member, currentImage: imgSrc });
+            }
+          }}
+          className="relative mb-6 w-28 h-28 sm:w-32 sm:h-32 shrink-0 cursor-pointer group/photo select-none"
+        >
+          <div className="absolute -inset-1 bg-gradient-to-tr from-brand to-brand-700 rounded-3xl opacity-30 group-hover/photo:opacity-85 blur-sm transition-all duration-300" />
           <img
             src={imgSrc}
             onError={handleImageError}
             alt={`${member.name} - ${member.designation}`}
             width={128}
             height={128}
-            className="relative z-10 w-full h-full object-cover rounded-2xl sm:rounded-3xl border-2 border-white dark:border-slate-800 shadow-md group-hover:scale-[1.02] transition-transform duration-300 bg-slate-100 dark:bg-slate-800"
+            className="relative z-10 w-full h-full object-cover rounded-2xl sm:rounded-3xl border-2 border-white dark:border-slate-800 shadow-md group-hover/photo:scale-[1.04] transition-transform duration-300 bg-slate-100 dark:bg-slate-800"
             loading={index < 3 ? "eager" : "lazy"}
             decoding="async"
           />
+
+          {/* Zoom Hover/Touch Indicator Badge */}
+          <div className="absolute inset-0 z-20 rounded-2xl sm:rounded-3xl bg-slate-950/35 opacity-0 group-hover/photo:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+            <span className="p-2 rounded-xl bg-slate-950/75 backdrop-blur-md text-white border border-white/20 shadow-lg scale-90 group-hover/photo:scale-100 transition-transform">
+              <Maximize2 className="h-4 w-4" />
+            </span>
+          </div>
         </div>
 
         {/* Designation Badge */}
@@ -137,6 +345,12 @@ function StaffCard({ member, index }) {
 }
 
 export default function Staff() {
+  const [previewStaff, setPreviewStaff] = useState(null);
+
+  const handleClosePreview = useCallback(() => {
+    setPreviewStaff(null);
+  }, []);
+
   return (
     <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#060912] transition-colors relative overflow-hidden">
       {/* Ambient background decoration */}
@@ -178,7 +392,12 @@ export default function Staff() {
         <section className="mb-20 sm:mb-28">
           <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
             {staffMembers.map((member, index) => (
-              <StaffCard key={member.id} member={member} index={index} />
+              <StaffCard
+                key={member.id}
+                member={member}
+                index={index}
+                onPreviewPhoto={(staff) => setPreviewStaff(staff)}
+              />
             ))}
           </div>
         </section>
@@ -217,6 +436,12 @@ export default function Staff() {
         </section>
 
       </div>
+
+      {/* Staff Photo Preview Lightbox Modal */}
+      <StaffPhotoPreview
+        selectedStaff={previewStaff}
+        onClose={handleClosePreview}
+      />
     </div>
   );
 }
