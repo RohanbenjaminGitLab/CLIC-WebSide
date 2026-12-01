@@ -125,22 +125,16 @@ export default function Home() {
     {
       name: 'M. Rimzan',
       role: 'Diploma in IT & Web Designing Graduate',
-      image: '/images/staff/staff-01.webp',
-      fallbackImage: '/images/staff/staff-01.optimized.jpg',
       quote: 'The hands-on computer lab training at CLIC Campus transformed my career path. Learning web development and MS Office under experienced lecturers gave me the exact skills needed to build modern applications with confidence.'
     },
     {
       name: 'F. Aamina',
       role: 'Diploma in English Alumna',
-      image: '/images/staff/sharuakka.webp',
-      fallbackImage: '/images/staff/sharuakka.jpeg',
       quote: 'Enrolling in the English program at CLIC Campus drastically improved my spoken fluency, public speaking, and corporate email writing. The personal feedback from the lecturers made all the difference in my interviews.'
     },
     {
       name: 'K. Sangeeth',
       role: 'Smart Combo (English + IT) Scholar',
-      image: '/images/staff/staff-02.webp',
-      fallbackImage: '/images/staff/staff-02.optimized.jpg',
       quote: 'Taking the Smart Combo offer was the best academic decision I made. I saved Rs. 22,000 on tuition and gained dual mastery in digital computing and professional English in just 3 months.'
     }
   ];
@@ -959,7 +953,7 @@ export default function Home() {
           </FadeInSection>
 
           <FadeInSection delay={0.1}>
-            <div className="relative card-premium p-6 sm:p-10 md:p-12 min-h-[300px] flex flex-col justify-between">
+            <div className="relative card-premium p-6 sm:p-10 md:p-12 min-h-[260px] sm:min-h-[280px] flex flex-col justify-between">
 
               {/* Ambient quote mark */}
               <div className="absolute top-6 left-6 text-brand/8 dark:text-brand/10 text-8xl font-serif select-none pointer-events-none leading-none" aria-hidden="true">
@@ -977,47 +971,26 @@ export default function Home() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-                    className="space-y-6 w-full"
+                    className="space-y-5 w-full"
                   >
                     <p className="text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-300 italic leading-relaxed font-light">
                       "{testimonials[currentSlide].quote}"
                     </p>
 
-                    <div className="flex items-center gap-4">
-                      <picture>
-                        {testimonials[currentSlide].image.endsWith('.webp') && testimonials[currentSlide].fallbackImage && (
-                          <source srcSet={testimonials[currentSlide].image} type="image/webp" />
-                        )}
-                        <img
-                          src={testimonials[currentSlide].image}
-                          alt={testimonials[currentSlide].name}
-                          loading="lazy"
-                          decoding="async"
-                          width={56}
-                          height={56}
-                          className="h-14 w-14 rounded-2xl object-cover border-2 border-brand/20 shadow-md bg-slate-100 dark:bg-slate-800"
-                          onError={(e) => {
-                            if (testimonials[currentSlide].fallbackImage && e.currentTarget.src !== testimonials[currentSlide].fallbackImage) {
-                              e.currentTarget.src = testimonials[currentSlide].fallbackImage;
-                            }
-                          }}
-                        />
-                      </picture>
-                      <div>
-                        <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                          {testimonials[currentSlide].name}
-                        </h4>
-                        <p className="text-xs text-brand dark:text-brand-300 font-semibold">
-                          {testimonials[currentSlide].role}
-                        </p>
-                      </div>
+                    <div className="border-l-2 border-brand/40 dark:border-brand-400/40 pl-3.5 space-y-0.5">
+                      <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                        {testimonials[currentSlide].name}
+                      </h4>
+                      <p className="text-xs text-brand dark:text-brand-300 font-semibold">
+                        {testimonials[currentSlide].role}
+                      </p>
                     </div>
                   </motion.div>
                 </AnimatePresence>
               </div>
 
               {/* Slider Controls */}
-              <div className="flex items-center justify-between border-t border-slate-100 dark:border-white/[0.05] pt-6 mt-8">
+              <div className="flex items-center justify-between border-t border-slate-100 dark:border-white/[0.05] pt-5 mt-7">
                 <div className="flex items-center gap-1 text-amber-400">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-current" />
