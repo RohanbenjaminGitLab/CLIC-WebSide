@@ -18,6 +18,7 @@ import {
   BadgePercent
 } from 'lucide-react';
 import { courses, schoolsData } from '../data/coursesData';
+import CampusLocationSection from '../components/CampusLocationSection';
 
 // Animated counter hook
 function useCounter(target, duration = 2000) {
@@ -936,6 +937,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ══════════════════════════════════════════════════════
+          8B. FIND OUR CAMPUS — INTERACTIVE GOOGLE MAPS LOCATION
+      ══════════════════════════════════════════════════════ */}
+      <CampusLocationSection />
 
       {/* ══════════════════════════════════════════════════════
           9. TESTIMONIALS — Premium Slider
