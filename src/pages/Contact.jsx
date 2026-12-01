@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle, XCircle, Copy, Check, MessageSquare, Sparkles, ChevronRight } from 'lucide-react';
 import { sendInquiryEmail } from '../services/email';
 import { courses } from '../data/coursesData';
+import { CAMPUS_LOCATION } from '../config/location';
 
 const COURSES_LIST = [
   'General Academic Inquiry',
@@ -313,11 +314,11 @@ export default function Contact() {
               <div className="space-y-1">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">Campus Location</h4>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-light">
-                  1st Floor, Pradesa Saba Market Complex,<br />
-                  Sagama Road, Akkaraipattu, Sri Lanka
+                  {CAMPUS_LOCATION.addressLine1}<br />
+                  {CAMPUS_LOCATION.addressLine2}
                 </p>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=7.2157778,81.8491944"
+                  href={CAMPUS_LOCATION.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs font-bold text-brand dark:text-brand-300 hover:underline inline-block pt-1"
@@ -419,7 +420,7 @@ export default function Contact() {
               <h3 className="text-xl font-bold text-slate-900 dark:text-white">Campus Location Map</h3>
             </div>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=7.2157778,81.8491944"
+              href={CAMPUS_LOCATION.googleMapsDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-bold text-brand dark:text-brand-300 hover:underline"
@@ -431,7 +432,7 @@ export default function Contact() {
           <div className="card-premium p-2 sm:p-3 rounded-3xl shadow-sm overflow-hidden h-[300px] sm:h-[380px] md:h-[450px]">
             <iframe
               title="CLIC Campus Location — Akkaraipattu"
-              src="https://maps.google.com/maps?q=Akkaraipattu+Pradesa+Sabha+Market+Complex+Sagama+Road+Sri+Lanka&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              src={CAMPUS_LOCATION.googleMapsEmbedUrl}
               className="w-full h-full rounded-2xl border-0"
               allowFullScreen=""
               loading="lazy"

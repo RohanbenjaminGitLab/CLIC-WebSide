@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, GraduationCap, ChevronRight, Search, Phone, MapPin, Sparkles } from 'lucide-react';
 import CourseSearchModal from '../components/CourseSearchModal';
+import { CAMPUS_LOCATION } from '../config/location';
 
 export default function Navbar({ isDark, toggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -68,7 +69,7 @@ export default function Navbar({ isDark, toggleTheme }) {
               <span className="hidden sm:inline text-white/25">•</span>
 
               <a
-                href="https://www.google.com/maps/search/?api=1&query=7.2157778,81.8491944"
+                href={CAMPUS_LOCATION.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors"

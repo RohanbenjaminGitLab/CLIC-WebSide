@@ -10,12 +10,11 @@ import {
   RefreshCw,
   AlertCircle
 } from 'lucide-react';
+import { CAMPUS_LOCATION } from '../config/location';
 
-// Official CLIC Campus location links & coordinates reused from existing Navbar, Footer, and Contact page
-const CAMPUS_COORDS = '7.2157778,81.8491944';
-const GOOGLE_MAPS_PLACE_URL = `https://www.google.com/maps/search/?api=1&query=${CAMPUS_COORDS}`;
-const GOOGLE_MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${CAMPUS_COORDS}`;
-const GOOGLE_MAPS_EMBED_URL = `https://maps.google.com/maps?q=${CAMPUS_COORDS}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
+const GOOGLE_MAPS_PLACE_URL = CAMPUS_LOCATION.googleMapsUrl;
+const GOOGLE_MAPS_DIRECTIONS_URL = CAMPUS_LOCATION.googleMapsDirectionsUrl;
+const GOOGLE_MAPS_EMBED_URL = CAMPUS_LOCATION.googleMapsEmbedUrl;
 
 export default function CampusLocationSection() {
   const sectionRef = useRef(null);
@@ -124,7 +123,7 @@ export default function CampusLocationSection() {
                       Official Main Campus
                     </span>
                     <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                      CLIC Campus
+                      {CAMPUS_LOCATION.name}
                     </h3>
                   </div>
                 </div>
@@ -141,7 +140,7 @@ export default function CampusLocationSection() {
                         Campus Address
                       </span>
                       <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium break-words">
-                        1st Floor, Pradesa Saba Market Complex, Sagama Road, Akkaraipattu, Sri Lanka
+                        {CAMPUS_LOCATION.fullAddress}
                       </p>
                     </div>
                   </div>
@@ -156,10 +155,10 @@ export default function CampusLocationSection() {
                         Phone
                       </span>
                       <a
-                        href="tel:+94777635657"
+                        href={CAMPUS_LOCATION.phoneHref}
                         className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white hover:text-brand dark:hover:text-brand-300 transition-colors inline-block"
                       >
-                        +94 77 763 5657
+                        {CAMPUS_LOCATION.phone}
                       </a>
                     </div>
                   </div>
@@ -174,10 +173,10 @@ export default function CampusLocationSection() {
                         Email
                       </span>
                       <a
-                        href="mailto:cliccampusinfo@gmail.com"
+                        href={CAMPUS_LOCATION.emailHref}
                         className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-brand dark:hover:text-brand-300 transition-colors break-all inline-block"
                       >
-                        cliccampusinfo@gmail.com
+                        {CAMPUS_LOCATION.email}
                       </a>
                     </div>
                   </div>
@@ -192,10 +191,10 @@ export default function CampusLocationSection() {
                         Opening Hours
                       </span>
                       <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-                        Monday – Sunday: 08:30 AM – 05:30 PM
+                        {CAMPUS_LOCATION.openingHours}
                       </p>
                       <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 block">
-                        Open 7 days a week for admissions inquiries
+                        {CAMPUS_LOCATION.openingHoursNote}
                       </span>
                     </div>
                   </div>

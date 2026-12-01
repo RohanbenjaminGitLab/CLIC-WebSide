@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GraduationCap, Mail, Phone, MapPin, Send, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { CAMPUS_LOCATION } from '../config/location';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -280,7 +281,7 @@ export default function Footer() {
             <div className="lg:col-span-1 flex flex-col gap-3 text-xs text-slate-400 lg:items-end md:justify-between">
               <div className="flex items-center gap-2.5">
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=7.2157778,81.8491944"
+                  href={CAMPUS_LOCATION.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:text-white transition-colors group/loc"
