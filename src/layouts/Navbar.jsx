@@ -120,18 +120,15 @@ export default function Navbar({ isDark, toggleTheme }) {
               >
                 <div className="relative shrink-0">
                   <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-[#D4AF37]/35 to-[#800020]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm" />
-                  <picture>
-                    <source srcSet="/CLIClogo.webp" type="image/webp" />
-                    <img
-                      src="/CLIClogo.jpeg"
-                      alt="CLIC Campus Crest"
-                      width={48}
-                      height={48}
-                      fetchPriority="high"
-                      decoding="async"
-                      className="relative h-10 w-10 sm:h-11 sm:w-11 md:h-12 md:w-12 object-cover rounded-full border-2 border-[#800020] dark:border-[#D4AF37] shadow-md p-0.5 bg-white transition-all duration-300 group-hover:scale-105 group-hover:border-[#D4AF37] shrink-0"
-                    />
-                  </picture>
+                  <img
+                    src="/clic-campus-logo.webp"
+                    alt="Official CLIC Campus logo"
+                    width={48}
+                    height={48}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="relative h-10 w-10 sm:h-11 sm:w-11 md:h-12 md:w-12 object-contain rounded-xl border-2 border-[#800020] dark:border-[#D4AF37] shadow-md p-0.5 bg-white transition-all duration-300 group-hover:scale-105 group-hover:border-[#D4AF37] shrink-0"
+                  />
                   <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full bg-[#D4AF37] border-2 border-white dark:border-[#140A0E]" title="Institution Online" />
                 </div>
 

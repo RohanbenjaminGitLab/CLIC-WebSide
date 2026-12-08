@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap, Mail, Phone, MapPin, Send, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CAMPUS_LOCATION } from '../config/location';
 
@@ -155,8 +155,8 @@ export default function Footer() {
           {/* Brand Info Column */}
           <div className="lg:col-span-2 space-y-6">
             <Link to="/" className="flex items-center gap-3 group w-max">
-              <div className="bg-white text-[#800020] p-3 rounded-2xl shadow-lg shadow-black/20 group-hover:scale-105 transition-all duration-300 border border-[#D4AF37]/50">
-                <GraduationCap className="h-6 w-6" />
+              <div className="bg-white p-1.5 rounded-2xl shadow-lg shadow-black/20 group-hover:scale-105 transition-all duration-300 border border-[#D4AF37]/50">
+                <img src="/clic-campus-logo.webp" alt="Official CLIC Campus logo" width="48" height="48" className="h-12 w-12 object-contain rounded-xl" />
               </div>
               <div>
                 <span className="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-[#F5DC84] transition-colors">

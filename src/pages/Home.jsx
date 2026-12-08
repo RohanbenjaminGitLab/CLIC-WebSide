@@ -353,16 +353,15 @@ export default function Home() {
                 <div className="relative bg-white dark:bg-[#1C1015] border border-[#E9E1E3] dark:border-white/10 rounded-3xl p-4 sm:p-5 shadow-xl shadow-[#800020]/10 space-y-4">
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F8F5F2] border border-[#E9E1E3] dark:border-white/10">
                     <picture className="w-full h-full block">
-                      <source srcSet="/CLIClogo.webp" type="image/webp" />
                       <img
-                        src="/CLIClogo.jpeg"
-                        alt="CLIC Campus Building and Academic Facility"
+                        src="/clic-campus-logo.webp"
+                        alt="Official CLIC Campus logo"
                         fetchPriority="high"
                         loading="eager"
                         decoding="async"
                         width={640}
                         height={480}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                        className="w-full h-full object-contain hover:scale-105 transition-transform duration-700"
                       />
                     </picture>
                     <div className="absolute inset-0 bg-gradient-to-t from-[#5C0017]/75 via-transparent to-transparent" />
@@ -428,15 +427,14 @@ export default function Home() {
             <FadeInSection className="lg:col-span-5 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-xl border border-[#E9E1E3] dark:border-white/10 group">
                 <picture className="w-full h-full block">
-                  <source srcSet="/CLIClogo.webp" type="image/webp" />
                   <img
-                    src="/CLIClogo.jpeg"
-                    alt="CLIC Campus Awarding Ceremony"
+                    src="/clic-campus-logo.webp"
+                    alt="Official CLIC Campus logo"
                     loading="lazy"
                     decoding="async"
                     width={600}
                     height={600}
-                    className="w-full h-full aspect-[4/4] object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full aspect-[4/4] object-contain group-hover:scale-105 transition-transform duration-700"
                   />
                 </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#3D000F]/90 via-transparent to-transparent" />
