@@ -51,9 +51,8 @@ export default function Navbar({ isDark, toggleTheme }) {
       <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
 
         {/* ── 1. Premium Institutional Top Bar ── */}
-        <div className={`bg-gradient-to-r from-[#5C0017] via-[#800020] to-[#5C0017] text-white/95 text-[10px] sm:text-xs transition-all duration-400 border-b border-[#D4AF37]/25 ${
-          isScrolled ? 'hidden md:block py-1.5' : 'py-1.5 sm:py-2'
-        }`}>
+        <div className={`bg-gradient-to-r from-[#5C0017] via-[#800020] to-[#5C0017] text-white/95 text-[10px] sm:text-xs transition-all duration-400 border-b border-[#D4AF37]/25 ${isScrolled ? 'hidden md:block py-1.5' : 'py-1.5 sm:py-2'
+          }`}>
           <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-3 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-2 overflow-hidden">
 
             {/* Left: Admissions + Location */}
@@ -103,11 +102,10 @@ export default function Navbar({ isDark, toggleTheme }) {
         </div>
 
         {/* ── 2. Premium Main Navigation ── */}
-        <div className={`transition-all duration-500 ${
-          isScrolled
-            ? 'glass-navbar-light dark:glass-navbar-dark py-2.5 sm:py-3'
-            : 'bg-white dark:bg-[#140A0E] py-3 sm:py-3.5 border-b border-[#E9E1E3] dark:border-white/10'
-        }`}>
+        <div className={`transition-all duration-500 ${isScrolled
+          ? 'glass-navbar-light dark:glass-navbar-dark py-2.5 sm:py-3'
+          : 'bg-white dark:bg-[#140A0E] py-3 sm:py-3.5 border-b border-[#E9E1E3] dark:border-white/10'
+          }`}>
           <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-3 sm:px-6 lg:px-8 xl:px-12">
             <div className="flex items-center justify-between gap-3 sm:gap-4">
 
@@ -137,7 +135,7 @@ export default function Navbar({ isDark, toggleTheme }) {
                     CLIC <span className="text-[#800020] dark:text-[#ECC0CB]">CAMPUS</span>
                   </span>
                   <span className="text-[9px] sm:text-[11px] font-bold tracking-[0.14em] sm:tracking-[0.18em] text-[#6E636B] dark:text-slate-400 uppercase -mt-0.5 whitespace-nowrap">
-                    Academic Hub • Akkaripattu
+                    Cambridge Languages Infotech Campus
                   </span>
                 </div>
               </Link>
@@ -153,11 +151,10 @@ export default function Navbar({ isDark, toggleTheme }) {
                     <Link
                       key={link.name}
                       to={link.path}
-                      className={`group/nav relative px-4 py-2 rounded-xl text-sm font-bold transition-all duration-250 inline-flex items-center justify-center whitespace-nowrap min-w-max select-none leading-none ${
-                        isActive
-                          ? 'text-white'
-                          : 'text-[#800020] dark:text-[#F7E3E8] hover:text-[#5C0017] dark:hover:text-[#D4AF37] hover:bg-white dark:hover:bg-white/[0.07]'
-                      }`}
+                      className={`group/nav relative px-4 py-2 rounded-xl text-sm font-bold transition-all duration-250 inline-flex items-center justify-center whitespace-nowrap min-w-max select-none leading-none ${isActive
+                        ? 'text-white'
+                        : 'text-[#800020] dark:text-[#F7E3E8] hover:text-[#5C0017] dark:hover:text-[#D4AF37] hover:bg-white dark:hover:bg-white/[0.07]'
+                        }`}
                       style={{ whiteSpace: 'nowrap', wordBreak: 'keep-all' }}
                     >
                       <span className="relative z-10 whitespace-nowrap inline-block" style={{ whiteSpace: 'nowrap', wordBreak: 'keep-all' }}>
@@ -321,11 +318,10 @@ export default function Navbar({ isDark, toggleTheme }) {
                         <Link
                           to={link.path}
                           onClick={handleLinkClick}
-                          className={`flex items-center justify-between px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-200 ${
-                            isActive
-                              ? 'bg-[#800020] text-white shadow-sm border-l-4 border-[#D4AF37]'
-                              : 'text-[#800020] dark:text-slate-200 hover:bg-[#F8F5F2] dark:hover:bg-white/[0.05] hover:text-[#5C0017]'
-                          }`}
+                          className={`flex items-center justify-between px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-200 ${isActive
+                            ? 'bg-[#800020] text-white shadow-sm border-l-4 border-[#D4AF37]'
+                            : 'text-[#800020] dark:text-slate-200 hover:bg-[#F8F5F2] dark:hover:bg-white/[0.05] hover:text-[#5C0017]'
+                            }`}
                         >
                           <span>{link.name}</span>
                           {isActive && <ChevronRight className="h-4 w-4 text-[#D4AF37]" />}
