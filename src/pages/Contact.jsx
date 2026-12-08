@@ -107,9 +107,9 @@ export default function Contact() {
   };
 
   return (
-    <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#060912] transition-colors relative overflow-hidden">
+    <div className="w-full flex-grow pt-24 sm:pt-28 bg-[#F8F5F2] dark:bg-[#140A0E] transition-colors relative overflow-hidden">
       {/* Ambient background decoration */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-brand-900/10 dark:bg-brand-950/20 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-[#800020]/[0.05] dark:bg-[#800020]/15 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-10 sm:py-14">
 
@@ -121,7 +121,7 @@ export default function Contact() {
             transition={{ duration: 0.4 }}
           >
             <span className="section-badge inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-brand dark:text-brand-300" />
+              <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
               Admissions & Student Advisory
             </span>
           </motion.div>
@@ -129,15 +129,15 @@ export default function Contact() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]"
+            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#800020] dark:text-white leading-[1.15]"
           >
-            Connect with <span className="text-gradient-brand">CLIC Campus</span>
+            Connect with <span className="text-[#A83250] dark:text-[#E8CC6B]">CLIC Campus</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-sm sm:text-base md:text-lg text-slate-500 dark:text-slate-400 font-light leading-relaxed max-w-2xl mx-auto"
+            className="text-sm sm:text-base md:text-lg text-[#292329]/80 dark:text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto"
           >
             Have questions regarding course modules, diploma certificates, tuition fees, or batch schedules? Submit the admissions inquiry form below or reach out directly to our student advisory desk in Akkaripattu.
           </motion.p>

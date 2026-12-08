@@ -67,7 +67,7 @@ export default function CourseSearchModal({ isOpen, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"
+          className="fixed inset-0 bg-[#292329]/75 backdrop-blur-md cursor-pointer"
         />
 
         {/* Modal Window */}
@@ -76,23 +76,23 @@ export default function CourseSearchModal({ isOpen, onClose }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: -15 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
-          className="relative w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col my-auto sm:my-0"
+          className="relative w-full max-w-2xl bg-white dark:bg-[#1C1015] border border-[#E9E1E3] dark:border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col my-auto sm:my-0"
         >
           {/* Search Header */}
-          <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
-            <Search className="h-5 w-5 text-brand dark:text-brand-300 shrink-0" />
+          <div className="p-4 sm:p-5 border-b border-[#E9E1E3] dark:border-white/10 flex items-center gap-3">
+            <Search className="h-5 w-5 text-[#800020] dark:text-[#D4AF37] shrink-0" />
             <input
               ref={inputRef}
               type="text"
               placeholder="Search courses, diplomas, syllabus, lecturers..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="flex-grow bg-transparent text-slate-900 dark:text-white placeholder-slate-400 text-sm sm:text-base outline-none font-medium"
+              className="flex-grow bg-transparent text-[#292329] dark:text-white placeholder-[#7A6F77] text-sm sm:text-base outline-none font-medium"
             />
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="p-1.5 rounded-lg text-[#6E636B] hover:text-[#800020] dark:hover:text-white cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="h-4 w-4" />
@@ -100,22 +100,22 @@ export default function CourseSearchModal({ isOpen, onClose }) {
             )}
             <button
               onClick={onClose}
-              className="px-2.5 py-1 text-xs font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg cursor-pointer"
+              className="px-2.5 py-1 text-xs font-semibold text-[#800020] dark:text-[#ECC0CB] bg-[#F8F5F2] dark:bg-white/10 border border-[#E9E1E3] dark:border-white/10 rounded-lg cursor-pointer"
             >
               ESC
             </button>
           </div>
 
           {/* Quick Department Filter Chips */}
-          <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950/50 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto scrollbar-none">
+          <div className="px-4 py-3 bg-[#F8F5F2] dark:bg-[#140A0E] border-b border-[#E9E1E3] dark:border-white/10 flex items-center gap-2 overflow-x-auto scrollbar-none">
             {departments.map((dept) => (
               <button
                 key={dept}
                 onClick={() => setSelectedDept(dept)}
                 className={`text-xs px-3.5 py-1.5 rounded-xl whitespace-nowrap font-medium transition-all duration-200 cursor-pointer ${
                   selectedDept === dept
-                    ? 'bg-brand text-white shadow-md shadow-brand/20 font-bold'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand/40'
+                    ? 'bg-[#800020] text-white shadow-sm font-bold'
+                    : 'bg-white dark:bg-[#1C1015] text-[#292329] dark:text-slate-300 border border-[#E9E1E3] dark:border-white/10 hover:border-[#D4AF37]'
                 }`}
               >
                 {dept}

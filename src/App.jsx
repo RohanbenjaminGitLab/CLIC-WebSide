@@ -12,7 +12,7 @@ function App() {
   return (
     <Router>
       <div
-        className="flex flex-col min-h-screen text-slate-800 dark:text-slate-100 overflow-x-hidden"
+        className="flex flex-col min-h-screen bg-[#F8F5F2] dark:bg-[#140A0E] text-[#292329] dark:text-[#F8F5F2] overflow-x-hidden"
         style={{ transition: 'background-color 0.4s ease, color 0.4s ease' }}
       >
         {/* Dynamic scroll manager */}

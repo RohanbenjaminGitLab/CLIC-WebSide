@@ -36,7 +36,7 @@ export default function BackToTop() {
           whileHover={{ scale: 1.1, y: -2 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-brand text-white shadow-lg shadow-brand/30 hover:shadow-brand/50 hover:shadow-xl border border-brand/30 transition-shadow duration-300 cursor-pointer touch-manipulation"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-[#800020] hover:bg-[#5C0017] text-white shadow-lg shadow-[#800020]/30 border border-[#D4AF37]/45 transition-all duration-300 cursor-pointer touch-manipulation"
           aria-label="Back to top"
         >
           {/* Circular progress ring */}
@@ -45,10 +45,10 @@ export default function BackToTop() {
             viewBox="0 0 48 48"
             fill="none"
           >
-            <circle cx="24" cy="24" r={radius} stroke="rgba(255,255,255,0.15)" strokeWidth="2" />
+            <circle cx="24" cy="24" r={radius} stroke="rgba(255,255,255,0.18)" strokeWidth="2" />
             <circle
               cx="24" cy="24" r={radius}
-              stroke="rgba(255,255,255,0.7)"
+              stroke="#D4AF37"
               strokeWidth="2"
               strokeLinecap="round"
               strokeDasharray={circumference}

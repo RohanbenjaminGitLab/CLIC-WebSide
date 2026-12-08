@@ -4,11 +4,9 @@ export default function useTheme() {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('theme');
-      if (savedTheme) return savedTheme;
-      
-      const userPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      return userPrefersDark ? 'dark' : 'light';
+      if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
     }
+    // Default to the signature Warm Ivory, White & Deep Maroon institutional theme
     return 'light';
   });
 

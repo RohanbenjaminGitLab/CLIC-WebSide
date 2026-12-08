@@ -267,32 +267,32 @@ function StaffCard({ member, index, onPreviewPhoto }) {
         </div>
 
         {/* Designation Badge */}
-        <span className="inline-block text-xs font-bold text-brand dark:text-brand-300 bg-brand/5 dark:bg-brand-950/50 border border-brand/15 dark:border-brand-500/20 px-3 py-1 rounded-full mb-2">
+        <span className="inline-block text-xs font-bold text-[#800020] dark:text-[#ECC0CB] bg-[#FDF6F7] dark:bg-[#800020]/30 border border-[#E9E1E3] dark:border-[#D4AF37]/30 px-3 py-1 rounded-full mb-2">
           {member.designation}
         </span>
 
         {/* Name */}
-        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-brand dark:group-hover:text-brand-300 transition-colors">
+        <h3 className="text-xl sm:text-2xl font-bold text-[#800020] dark:text-white group-hover:text-[#5C0017] dark:group-hover:text-[#D4AF37] transition-colors">
           {member.name}
         </h3>
 
         {/* Short Description */}
         {member.description && (
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-light leading-relaxed mt-2.5 mb-6">
+          <p className="text-xs sm:text-sm text-[#292329]/80 dark:text-slate-300 font-normal leading-relaxed mt-2.5 mb-6">
             {member.description}
           </p>
         )}
       </div>
 
       {/* Phone Number & Direct Actions */}
-      <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 mt-auto flex items-center justify-between gap-3">
+      <div className="pt-4 border-t border-[#E9E1E3] dark:border-white/10 mt-auto flex items-center justify-between gap-3">
         {member.phone ? (
           <a
             href={`tel:${cleanPhone}`}
-            className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-brand dark:hover:text-brand-300 transition-colors group/tel"
+            className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#292329] dark:text-slate-200 hover:text-[#800020] dark:hover:text-[#D4AF37] transition-colors group/tel"
             aria-label={`Call ${member.name} at ${member.phone}`}
           >
-            <span className="p-2 rounded-xl bg-brand/5 dark:bg-brand-950/60 text-brand dark:text-brand-300 group-hover/tel:bg-brand group-hover/tel:text-white transition-colors duration-200 shrink-0">
+            <span className="p-2 rounded-xl bg-[#FDF6F7] dark:bg-[#800020]/30 text-[#800020] dark:text-[#D4AF37] border border-[#E9E1E3] dark:border-transparent group-hover/tel:bg-[#800020] group-hover/tel:text-white transition-colors duration-200 shrink-0">
               <Phone className="h-4 w-4" />
             </span>
             <span className="font-semibold tracking-wide whitespace-nowrap">{member.phone}</span>
@@ -300,11 +300,11 @@ function StaffCard({ member, index, onPreviewPhoto }) {
         ) : (
           <a
             href={`tel:+94777635657`}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-brand dark:hover:text-brand-300 transition-colors group/tel"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#292329] dark:text-slate-300 hover:text-[#800020] dark:hover:text-[#D4AF37] transition-colors group/tel"
             aria-label={`Contact ${member.name} through campus reception`}
             title="Campus Desk Line"
           >
-            <span className="p-2 rounded-xl bg-brand/5 dark:bg-brand-950/60 text-brand dark:text-brand-300 group-hover/tel:bg-brand group-hover/tel:text-white transition-colors duration-200 shrink-0">
+            <span className="p-2 rounded-xl bg-[#FDF6F7] dark:bg-[#800020]/30 text-[#800020] dark:text-[#D4AF37] border border-[#E9E1E3] dark:border-transparent group-hover/tel:bg-[#800020] group-hover/tel:text-white transition-colors duration-200 shrink-0">
               <Phone className="h-4 w-4" />
             </span>
             <span className="font-semibold tracking-wide whitespace-nowrap">+94 77 763 5657</span>
@@ -320,8 +320,8 @@ function StaffCard({ member, index, onPreviewPhoto }) {
             title={copied ? "Copied!" : "Copy Phone"}
             className={`p-2 rounded-xl border transition-all duration-200 cursor-pointer ${
               copied
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 text-emerald-600 dark:text-emerald-400'
-                : 'border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'bg-[#FDF6F7] dark:bg-[#800020]/30 border-[#D4AF37] text-[#800020] dark:text-[#D4AF37]'
+                : 'border-[#E9E1E3] dark:border-white/10 text-[#6E636B] hover:text-[#800020] hover:border-[#800020] hover:bg-[#FDF6F7] dark:hover:bg-white/5'
             }`}
           >
             {copied ? <Check className="h-4 w-4" /> : <span className="text-[10px] font-bold uppercase px-0.5">Copy</span>}
@@ -331,7 +331,7 @@ function StaffCard({ member, index, onPreviewPhoto }) {
           {member.email && (
             <a
               href={`mailto:${member.email}?subject=Inquiry for ${encodeURIComponent(member.name)}`}
-              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-brand hover:border-brand dark:hover:text-brand-300 dark:hover:border-brand-400 transition-colors"
+              className="p-2 rounded-xl border border-[#E9E1E3] dark:border-white/10 text-[#6E636B] hover:text-[#800020] hover:border-[#800020] dark:hover:text-[#D4AF37] transition-colors"
               title={`Email ${member.name}`}
               aria-label={`Email ${member.name}`}
             >
@@ -352,9 +352,9 @@ export default function Staff() {
   }, []);
 
   return (
-    <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#060912] transition-colors relative overflow-hidden">
+    <div className="w-full flex-grow pt-24 sm:pt-28 bg-[#F8F5F2] dark:bg-[#140A0E] transition-colors relative overflow-hidden">
       {/* Ambient background decoration */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-brand-900/10 dark:bg-brand-950/20 blur-[130px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-[#800020]/[0.05] dark:bg-[#800020]/15 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-10 sm:py-14">
         
@@ -366,7 +366,7 @@ export default function Staff() {
             transition={{ duration: 0.4 }}
           >
             <span className="section-badge inline-flex items-center gap-2">
-              <Users className="h-3.5 w-3.5 text-brand dark:text-brand-300" />
+              <Users className="h-3.5 w-3.5 text-[#D4AF37]" />
               Our Academic & Administrative Team
             </span>
           </motion.div>
@@ -374,15 +374,15 @@ export default function Staff() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]"
+            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#800020] dark:text-white leading-[1.15]"
           >
-            Meet Our <span className="text-gradient-brand">Staff</span>
+            Meet Our <span className="text-[#A83250] dark:text-[#E8CC6B]">Staff</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-sm sm:text-base md:text-lg text-slate-500 dark:text-slate-400 font-light leading-relaxed max-w-2xl mx-auto"
+            className="text-sm sm:text-base md:text-lg text-[#292329]/80 dark:text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto"
           >
             Dedicated professionals committed to supporting our students and delivering quality education.
           </motion.p>
@@ -403,32 +403,32 @@ export default function Staff() {
         </section>
 
         {/* 3. Supporting Information / Inquiry Banner */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-950 via-[#0d1326] to-slate-950 border border-slate-800/80 p-8 sm:p-12 lg:p-16 text-center max-w-4xl mx-auto space-y-6 shadow-2xl">
-          <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-brand/20 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-brand-600/20 blur-3xl pointer-events-none" />
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#800020] via-[#6E001B] to-[#470012] border border-[#D4AF37]/40 p-8 sm:p-12 lg:p-16 text-center max-w-4xl mx-auto space-y-6 shadow-2xl">
+          <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-[#D4AF37]/15 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-[#A83250]/25 blur-3xl pointer-events-none" />
 
-          <div className="inline-flex p-3.5 rounded-2xl bg-brand/10 border border-brand/20 text-brand-300 mx-auto">
+          <div className="inline-flex p-3.5 rounded-2xl bg-white/10 border border-[#D4AF37]/40 text-[#F5DC84] mx-auto">
             <Sparkles className="h-6 w-6" />
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white">
             Have Questions for our Faculty or Staff?
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#F7E3E8]/90 font-light max-w-2xl mx-auto leading-relaxed">
             Our student support and admissions desk are always available to help you choose the right diploma, schedule campus visits, and guide your enrollment.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/contact"
-              className="btn-primary flex items-center gap-2 text-sm"
+              className="bg-white hover:bg-[#F8F5F2] text-[#800020] font-bold px-6 py-3.5 rounded-xl shadow-md flex items-center gap-2 text-sm transition-all"
             >
               <span>Contact Campus Desk</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/courses"
-              className="px-6 py-3.5 rounded-xl border border-slate-700 bg-slate-900/60 hover:bg-slate-800 text-white font-semibold text-sm transition-all duration-300 hover:scale-105"
+              className="px-6 py-3.5 rounded-xl border border-white/35 hover:border-[#D4AF37] hover:bg-white/10 text-white font-semibold text-sm transition-all duration-300"
             >
               Browse Available Courses
             </Link>

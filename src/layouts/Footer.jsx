@@ -143,10 +143,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative z-10 bg-gradient-to-b from-[#080d1e] via-[#060912] to-black text-slate-350 border-t border-slate-800/80 transition-colors pt-16 sm:pt-20 pb-8 overflow-hidden">
-      {/* Ambient background glow */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand-900/15 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 right-10 w-80 h-80 bg-brand-600/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+    <footer className="relative z-10 bg-gradient-to-b from-[#5C0017] via-[#470012] to-[#32000D] text-[#F7E3E8]/90 border-t-2 border-[#D4AF37]/40 transition-colors pt-16 sm:pt-20 pb-8 overflow-hidden">
+      {/* Subtle Champagne Gold top accent */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#800020]/30 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#D4AF37]/10 rounded-full blur-[120px] pointer-events-none -z-10" />
 
       {/* Primary Footer Grid */}
       <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 mb-14">
@@ -155,19 +155,19 @@ export default function Footer() {
           {/* Brand Info Column */}
           <div className="lg:col-span-2 space-y-6">
             <Link to="/" className="flex items-center gap-3 group w-max">
-              <div className="bg-gradient-to-br from-brand via-brand-800 to-brand-950 text-white p-3 rounded-2xl shadow-lg shadow-brand/25 group-hover:scale-105 group-hover:shadow-brand/40 transition-all duration-300 border border-brand-500/20">
+              <div className="bg-white text-[#800020] p-3 rounded-2xl shadow-lg shadow-black/20 group-hover:scale-105 transition-all duration-300 border border-[#D4AF37]/50">
                 <GraduationCap className="h-6 w-6" />
               </div>
               <div>
-                <span className="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-brand-300 transition-colors">
-                  CLIC <span className="text-gradient-brand">CAMPUS</span>
+                <span className="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-[#F5DC84] transition-colors">
+                  CLIC <span className="text-[#D4AF37]">CAMPUS</span>
                 </span>
-                <p className="text-[10px] text-slate-400 font-semibold tracking-widest uppercase -mt-0.5">
+                <p className="text-[10px] text-[#ECC0CB] font-semibold tracking-widest uppercase -mt-0.5">
                   Future Academic Hub
                 </p>
               </div>
             </Link>
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed font-light">
+            <p className="text-sm text-[#F7E3E8]/80 max-w-sm leading-relaxed font-light">
               Empowering leaders, inventors, and digital architects of tomorrow. Join CLIC Campus to explore advanced, globally-recognized courses designed for real-world excellence.
             </p>
 
@@ -179,7 +179,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-10 h-10 flex items-center justify-center bg-slate-900/80 border border-slate-800/80 text-slate-300 rounded-xl transition-all duration-300 hover:scale-110 shadow-sm hover:shadow-lg touch-manipulation cursor-pointer ${color}`}
+                  className={`w-10 h-10 flex items-center justify-center bg-white/10 border border-white/15 text-white rounded-xl transition-all duration-300 hover:scale-110 shadow-sm hover:shadow-lg touch-manipulation cursor-pointer ${color}`}
                   aria-label={label}
                   title={label}
                 >
@@ -195,7 +195,7 @@ export default function Footer() {
             return (
               <div key={key} className="space-y-4">
                 <h3 className="text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                   {group.title}
                 </h3>
                 <ul className="space-y-2.5 text-sm">
@@ -203,10 +203,10 @@ export default function Footer() {
                     <li key={item.name}>
                       <Link
                         to={item.path}
-                        className="text-slate-400 hover:text-white flex items-center gap-1 group/link transition-colors duration-200"
+                        className="text-[#F7E3E8]/80 hover:text-white flex items-center gap-1 group/link transition-colors duration-200"
                       >
                         <span className="group-hover/link:translate-x-1 transition-transform duration-200">{item.name}</span>
-                        <ArrowUpRight className="h-3 w-3 opacity-0 -translate-y-0.5 group-hover/link:opacity-100 group-hover/link:text-brand-300 transition-all duration-200" />
+                        <ArrowUpRight className="h-3 w-3 opacity-0 -translate-y-0.5 group-hover/link:opacity-100 group-hover/link:text-[#D4AF37] transition-all duration-200" />
                       </Link>
                     </li>
                   ))}
@@ -219,18 +219,18 @@ export default function Footer() {
 
       {/* Newsletter Block & Location Details */}
       <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 mb-10">
-        <div className="rounded-3xl bg-slate-900/60 backdrop-blur-xl border border-slate-800/90 p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-72 h-72 bg-brand/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-3xl bg-[#3D000F]/85 backdrop-blur-xl border border-[#D4AF37]/25 p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-72 h-72 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-center relative z-10">
 
             {/* Newsletter Text */}
             <div className="lg:col-span-1 space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-brand-300 bg-brand/10 border border-brand/20 px-3 py-1 rounded-full inline-block">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#F5DC84] bg-[#D4AF37]/15 border border-[#D4AF37]/30 px-3 py-1 rounded-full inline-block">
                 Stay Updated
               </span>
               <h4 className="text-lg sm:text-xl font-bold text-white">Subscribe to our newsletter</h4>
-              <p className="text-xs sm:text-sm text-slate-400 font-light leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#F7E3E8]/80 font-light leading-relaxed">
                 Get the latest course releases, campus events and scholarship news.
               </p>
             </div>
@@ -243,14 +243,14 @@ export default function Footer() {
                   placeholder="Enter your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-slate-950/80 border border-slate-700/80 rounded-2xl px-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all pr-14"
+                  className="w-full bg-white text-[#292329] placeholder-[#7A6F77] border border-[#E9E1E3] rounded-2xl px-4 py-3.5 text-sm focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/25 transition-all pr-14"
                 />
                 <button
                   type="submit"
-                  className="absolute right-1.5 top-1.5 bottom-1.5 bg-gradient-to-r from-brand to-brand-800 hover:from-brand-800 hover:to-brand-950 text-white px-4 rounded-xl transition-all duration-300 flex items-center justify-center shadow-md shadow-brand/20 hover:scale-105 active:scale-95 cursor-pointer"
+                  className="absolute right-1.5 top-1.5 bottom-1.5 bg-[#800020] hover:bg-[#5C0017] text-white px-4 rounded-xl transition-all duration-300 flex items-center justify-center shadow-md hover:scale-105 active:scale-95 cursor-pointer"
                   aria-label="Subscribe"
                 >
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4 text-[#F5DC84]" />
                 </button>
               </form>
               <AnimatePresence>
@@ -259,7 +259,7 @@ export default function Footer() {
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -5 }}
-                    className="text-xs text-rose-400 mt-2 font-medium"
+                    className="text-xs text-rose-200 mt-2 font-medium"
                   >
                     {error}
                   </motion.p>
@@ -269,7 +269,7 @@ export default function Footer() {
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -5 }}
-                    className="text-xs text-emerald-400 mt-2 font-medium"
+                    className="text-xs text-[#F5DC84] mt-2 font-medium"
                   >
                     Thank you! You have subscribed successfully.
                   </motion.p>
@@ -278,7 +278,7 @@ export default function Footer() {
             </div>
 
             {/* Quick Contact Block */}
-            <div className="lg:col-span-1 flex flex-col gap-3 text-xs text-slate-400 lg:items-end md:justify-between">
+            <div className="lg:col-span-1 flex flex-col gap-3 text-xs text-[#F7E3E8]/85 lg:items-end md:justify-between">
               <div className="flex items-center gap-2.5">
                 <a
                   href={CAMPUS_LOCATION.googleMapsUrl}
@@ -286,31 +286,31 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:text-white transition-colors group/loc"
                 >
-                  <div className="p-1.5 rounded-lg bg-brand/10 border border-brand/20 text-brand-300 shrink-0 group-hover/loc:bg-brand group-hover/loc:text-white transition-colors">
+                  <div className="p-1.5 rounded-lg bg-white/10 border border-white/15 text-[#D4AF37] shrink-0 group-hover/loc:bg-[#D4AF37] group-hover/loc:text-[#292329] transition-colors">
                     <MapPin className="h-3.5 w-3.5" />
                   </div>
                   <span className="truncate max-w-[240px]">CLIC Campus, Sagama Road, Akkaripattu</span>
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <div className="p-1.5 rounded-lg bg-brand/10 border border-brand/20 text-brand-300 shrink-0">
+                <div className="p-1.5 rounded-lg bg-white/10 border border-white/15 text-[#D4AF37] shrink-0">
                   <Phone className="h-3.5 w-3.5" />
                 </div>
                 <a href="tel:+94777635657" className="hover:text-white transition-colors font-medium">+94 77 763 5657 (Campus Hotline)</a>
               </div>
               <div className="flex items-center gap-2.5">
-                <div className="p-1.5 rounded-lg bg-brand/10 border border-brand/20 text-brand-300 shrink-0">
+                <div className="p-1.5 rounded-lg bg-white/10 border border-white/15 text-[#D4AF37] shrink-0">
                   <Mail className="h-3.5 w-3.5" />
                 </div>
                 <a href="mailto:cliccampusinfo@gmail.com" className="hover:text-white transition-colors font-medium">cliccampusinfo@gmail.com</a>
               </div>
               <div className="flex items-center gap-2.5">
-                <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+                <div className="p-1.5 rounded-lg bg-white/10 border border-white/15 text-[#F5DC84] shrink-0">
                   <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                   </svg>
                 </div>
-                <a href="https://wa.me/94777635657" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors font-medium">+94 77 763 5657 (WhatsApp)</a>
+                <a href="https://wa.me/94777635657" target="_blank" rel="noopener noreferrer" className="hover:text-[#F5DC84] transition-colors font-medium">+94 77 763 5657 (WhatsApp)</a>
               </div>
             </div>
           </div>

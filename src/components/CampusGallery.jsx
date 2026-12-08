@@ -202,13 +202,13 @@ export default function CampusGallery() {
       {/* Gallery Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 px-4 space-y-3 sm:space-y-4">
         <span className="section-badge inline-flex items-center gap-1.5">
-          <Sparkles className="h-3.5 w-3.5 text-brand dark:text-brand-300 shrink-0" />
+          <Sparkles className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
           Frontend Campus Gallery
         </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-950 dark:text-white leading-tight">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#800020] dark:text-white leading-tight">
           Campus Gallery
         </h2>
-        <p className="text-xs sm:text-sm md:text-base text-slate-500 dark:text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
+        <p className="text-xs sm:text-sm md:text-base text-[#292329]/75 dark:text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto">
           Explore campus activities, sports meets, seminars, special days, awarding ceremonies, and events.
         </p>
       </div>
@@ -223,7 +223,7 @@ export default function CampusGallery() {
             onClick={() => scrollTabs('left')}
             disabled={!canScrollLeft}
             aria-label="Scroll categories left"
-            className={`hidden sm:flex items-center justify-center h-10 w-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white dark:hover:bg-brand dark:hover:text-white transition-all shrink-0 mr-2 z-10 cursor-pointer ${
+            className={`hidden sm:flex items-center justify-center h-10 w-10 rounded-full bg-white dark:bg-[#1C1015] border border-[#E9E1E3] dark:border-white/10 shadow-md text-[#800020] dark:text-slate-200 hover:bg-[#800020] hover:text-white transition-all shrink-0 mr-2 z-10 cursor-pointer ${
               !canScrollLeft ? 'opacity-30 cursor-not-allowed' : 'opacity-100 hover:scale-105 active:scale-95'
             }`}
           >
@@ -232,7 +232,7 @@ export default function CampusGallery() {
 
           {/* Left Gradient Fade Mask */}
           {canScrollLeft && (
-            <div className="hidden sm:block absolute left-12 top-0 bottom-0 w-10 bg-gradient-to-r from-white dark:from-[#060912] to-transparent pointer-events-none z-[5]" />
+            <div className="hidden sm:block absolute left-12 top-0 bottom-0 w-10 bg-gradient-to-r from-[#F8F5F2] dark:from-[#140A0E] to-transparent pointer-events-none z-[5]" />
           )}
 
           {/* Scrolling Categories List */}
@@ -250,8 +250,8 @@ export default function CampusGallery() {
                   onClick={(e) => handleCategorySelect(catName, e)}
                   className={`relative px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all duration-300 whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer select-none touch-manipulation ${
                     isActive
-                      ? 'bg-gradient-to-r from-brand to-brand-800 text-white shadow-lg shadow-brand/25 font-bold scale-[1.02]'
-                      : 'card-premium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[#800020] text-white shadow-md border border-[#D4AF37]/40 font-bold scale-[1.02]'
+                      : 'card-premium text-[#292329] dark:text-slate-300 hover:text-[#800020]'
                   }`}
                 >
                   <span>{catName}</span>
@@ -262,7 +262,7 @@ export default function CampusGallery() {
 
           {/* Right Gradient Fade Mask */}
           {canScrollRight && (
-            <div className="hidden sm:block absolute right-12 top-0 bottom-0 w-10 bg-gradient-to-l from-white dark:from-[#060912] to-transparent pointer-events-none z-[5]" />
+            <div className="hidden sm:block absolute right-12 top-0 bottom-0 w-10 bg-gradient-to-l from-[#F8F5F2] dark:from-[#140A0E] to-transparent pointer-events-none z-[5]" />
           )}
 
           {/* Right Arrow Button */}
@@ -271,7 +271,7 @@ export default function CampusGallery() {
             onClick={() => scrollTabs('right')}
             disabled={!canScrollRight}
             aria-label="Scroll categories right"
-            className={`hidden sm:flex items-center justify-center h-10 w-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white dark:hover:bg-brand dark:hover:text-white transition-all shrink-0 ml-2 z-10 cursor-pointer ${
+            className={`hidden sm:flex items-center justify-center h-10 w-10 rounded-full bg-white dark:bg-[#1C1015] border border-[#E9E1E3] dark:border-white/10 shadow-md text-[#800020] dark:text-slate-200 hover:bg-[#800020] hover:text-white transition-all shrink-0 ml-2 z-10 cursor-pointer ${
               !canScrollRight ? 'opacity-30 cursor-not-allowed' : 'opacity-100 hover:scale-105 active:scale-95'
             }`}
           >

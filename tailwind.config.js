@@ -9,45 +9,50 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#fdf2f5',
-          100: '#fbe5eb',
-          200: '#f8cad7',
-          300: '#f09eb8',
-          400: '#e36990',
-          500: '#d43e6f',
-          600: '#b72555',
-          700: '#8F173D',
-          800: '#781636',
-          900: '#651631',
-          950: '#3b091a',
-          DEFAULT: '#651631',
+          50: '#FDF6F7',
+          100: '#F7E3E8',
+          200: '#ECC0CB',
+          300: '#D98599',
+          400: '#C05670',
+          500: '#A83250', // Soft Burgundy
+          600: '#941938',
+          700: '#800020', // Primary Maroon
+          800: '#6E001B',
+          900: '#5C0017', // Dark Maroon Hover
+          950: '#3D000F',
+          DEFAULT: '#800020',
         },
         primary: {
-          DEFAULT: '#651631',
-          hover: '#781636',
-          light: '#fdf2f5',
+          DEFAULT: '#800020',
+          hover: '#5C0017',
+          light: '#FDF6F7',
         },
         secondary: {
-          DEFAULT: '#1F2937',
-          light: '#374151',
+          DEFAULT: '#292329', // Charcoal
+          light: '#524752',
         },
         accent: {
-          DEFAULT: '#8F173D',
-          light: '#f09eb8',
-          gold: '#D4AF37',
-        }
+          DEFAULT: '#A83250', // Soft Burgundy
+          light: '#D98599',
+          gold: '#D4AF37',    // Champagne Gold
+          'gold-light': '#E8CC6B',
+          'gold-dark': '#B38F22',
+        },
+        ivory: '#F8F5F2',
+        charcoal: '#292329',
+        'border-light': '#E9E1E3',
       },
       fontFamily: {
         sans: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'brand': '0 10px 30px -10px rgba(101, 22, 49, 0.3)',
-        'brand-lg': '0 20px 40px -15px rgba(101, 22, 49, 0.35)',
-        'glow': '0 0 25px -5px rgba(143, 23, 61, 0.4)',
-        'glow-lg': '0 0 50px -10px rgba(143, 23, 61, 0.5)',
-        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.08)',
-        'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
-        'card-hover': '0 20px 60px -15px rgba(101, 22, 49, 0.2)',
+        'brand': '0 10px 30px -10px rgba(128, 0, 32, 0.25)',
+        'brand-lg': '0 20px 40px -15px rgba(128, 0, 32, 0.30)',
+        'glow': '0 0 25px -5px rgba(128, 0, 32, 0.30)',
+        'glow-lg': '0 0 50px -10px rgba(128, 0, 32, 0.35)',
+        'glass': '0 8px 32px 0 rgba(41, 35, 41, 0.06)',
+        'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.35)',
+        'card-hover': '0 18px 42px -12px rgba(128, 0, 32, 0.14)',
       },
       animation: {
         'gradient-x': 'gradient-x 15s ease infinite',
@@ -101,9 +106,9 @@ export default {
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'glass-gradient': 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0))',
-        'mesh-light': 'radial-gradient(at 40% 20%, hsla(345,100%,90%,0.3) 0px, transparent 50%), radial-gradient(at 80% 0%, hsla(220,100%,95%,0.3) 0px, transparent 50%), radial-gradient(at 0% 50%, hsla(355,100%,93%,0.2) 0px, transparent 50%)',
-        'mesh-dark': 'radial-gradient(at 40% 20%, hsla(345,100%,15%,0.4) 0px, transparent 50%), radial-gradient(at 80% 0%, hsla(220,100%,10%,0.3) 0px, transparent 50%), radial-gradient(at 0% 50%, hsla(355,100%,12%,0.3) 0px, transparent 50%)',
+        'glass-gradient': 'linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0))',
+        'mesh-light': 'radial-gradient(at 40% 20%, rgba(128, 0, 32, 0.05) 0px, transparent 50%), radial-gradient(at 80% 0%, rgba(212, 175, 55, 0.06) 0px, transparent 50%)',
+        'mesh-dark': 'radial-gradient(at 40% 20%, rgba(128, 0, 32, 0.16) 0px, transparent 50%), radial-gradient(at 80% 0%, rgba(212, 175, 55, 0.06) 0px, transparent 50%)',
       },
       transitionTimingFunction: {
         'bounce-in': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
@@ -116,4 +121,4 @@ export default {
     },
   },
   plugins: [],
-}
+};

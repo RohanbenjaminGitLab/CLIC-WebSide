@@ -69,11 +69,11 @@ export default function CampusLocationSection() {
       ref={sectionRef}
       id="campus-location"
       aria-labelledby="find-our-campus-heading"
-      className="py-16 sm:py-24 bg-white dark:bg-[#060912] border-b border-slate-200/70 dark:border-white/[0.04] transition-colors relative overflow-hidden"
+      className="py-16 sm:py-24 bg-[#F8F5F2] dark:bg-[#140A0E] border-b border-[#E9E1E3] dark:border-white/[0.06] transition-colors relative overflow-hidden"
     >
       {/* Subtle ambient background accent matching site theme */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(90vw,780px)] h-72 bg-brand/5 dark:bg-brand-900/15 blur-[120px] rounded-full pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(90vw,780px)] h-72 bg-[#800020]/5 dark:bg-[#800020]/20 blur-[120px] rounded-full pointer-events-none"
         aria-hidden="true"
       />
 
@@ -87,16 +87,16 @@ export default function CampusLocationSection() {
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3"
         >
           <span className="section-badge">
-            <MapPin className="h-3.5 w-3.5 text-brand dark:text-brand-300" />
+            <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
             Campus Location
           </span>
           <h2
             id="find-our-campus-heading"
-            className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+            className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#800020] dark:text-white"
           >
             Find Our Campus
           </h2>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-light">
+          <p className="text-sm sm:text-base text-[#292329]/75 dark:text-slate-300 font-normal">
             Discover our campus location and plan your visit with ease.
           </p>
         </motion.div>
@@ -114,15 +114,15 @@ export default function CampusLocationSection() {
             <div className="card-premium w-full p-6 sm:p-8 rounded-3xl flex flex-col justify-between gap-6">
               <div className="space-y-6">
                 {/* Campus Header */}
-                <div className="flex items-start gap-4 pb-5 border-b border-slate-100 dark:border-white/[0.06]">
-                  <div className="bg-gradient-to-br from-brand to-brand-800 text-white p-3.5 rounded-2xl shadow-lg shadow-brand/25 shrink-0">
-                    <MapPin className="h-6 w-6" />
+                <div className="flex items-start gap-4 pb-5 border-b border-[#E9E1E3] dark:border-white/[0.08]">
+                  <div className="bg-[#800020] text-white p-3.5 rounded-2xl shadow-md border border-[#D4AF37]/40 shrink-0">
+                    <MapPin className="h-6 w-6 text-[#F5DC84]" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-brand dark:text-brand-300 block mb-0.5">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#A83250] dark:text-[#D4AF37] block mb-0.5">
                       Official Main Campus
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#800020] dark:text-white tracking-tight">
                       {CAMPUS_LOCATION.name}
                     </h3>
                   </div>
@@ -131,32 +131,32 @@ export default function CampusLocationSection() {
                 {/* Verified Contact & Address Items */}
                 <div className="space-y-4">
                   {/* Complete Address */}
-                  <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
-                    <div className="p-2 rounded-xl bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F8F5F2] dark:bg-white/[0.04] border border-[#E9E1E3] dark:border-white/[0.06]">
+                    <div className="p-2 rounded-xl bg-white dark:bg-[#800020]/30 text-[#800020] dark:text-[#D4AF37] border border-[#E9E1E3] dark:border-transparent shrink-0 mt-0.5">
                       <MapPin className="h-4 w-4" />
                     </div>
                     <div className="min-w-0 space-y-0.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E636B] dark:text-slate-400 block">
                         Campus Address
                       </span>
-                      <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium break-words">
+                      <p className="text-xs sm:text-sm text-[#292329] dark:text-slate-200 leading-relaxed font-medium break-words">
                         {CAMPUS_LOCATION.fullAddress}
                       </p>
                     </div>
                   </div>
 
                   {/* Phone Number */}
-                  <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
-                    <div className="p-2 rounded-xl bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F8F5F2] dark:bg-white/[0.04] border border-[#E9E1E3] dark:border-white/[0.06]">
+                    <div className="p-2 rounded-xl bg-white dark:bg-[#800020]/30 text-[#800020] dark:text-[#D4AF37] border border-[#E9E1E3] dark:border-transparent shrink-0 mt-0.5">
                       <Phone className="h-4 w-4" />
                     </div>
                     <div className="min-w-0 space-y-0.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E636B] dark:text-slate-400 block">
                         Phone
                       </span>
                       <a
                         href={CAMPUS_LOCATION.phoneHref}
-                        className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white hover:text-brand dark:hover:text-brand-300 transition-colors inline-block"
+                        className="text-xs sm:text-sm font-bold text-[#800020] dark:text-white hover:text-[#5C0017] dark:hover:text-[#D4AF37] transition-colors inline-block"
                       >
                         {CAMPUS_LOCATION.phone}
                       </a>
@@ -164,17 +164,17 @@ export default function CampusLocationSection() {
                   </div>
 
                   {/* Email Address */}
-                  <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
-                    <div className="p-2 rounded-xl bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F8F5F2] dark:bg-white/[0.04] border border-[#E9E1E3] dark:border-white/[0.06]">
+                    <div className="p-2 rounded-xl bg-white dark:bg-[#800020]/30 text-[#800020] dark:text-[#D4AF37] border border-[#E9E1E3] dark:border-transparent shrink-0 mt-0.5">
                       <Mail className="h-4 w-4" />
                     </div>
                     <div className="min-w-0 space-y-0.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E636B] dark:text-slate-400 block">
                         Email
                       </span>
                       <a
                         href={CAMPUS_LOCATION.emailHref}
-                        className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:text-brand dark:hover:text-brand-300 transition-colors break-all inline-block"
+                        className="text-xs sm:text-sm font-semibold text-[#292329] dark:text-slate-200 hover:text-[#800020] dark:hover:text-[#D4AF37] transition-colors break-all inline-block"
                       >
                         {CAMPUS_LOCATION.email}
                       </a>
@@ -182,18 +182,18 @@ export default function CampusLocationSection() {
                   </div>
 
                   {/* Opening Hours */}
-                  <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
-                    <div className="p-2 rounded-xl bg-brand/10 dark:bg-brand-950/60 text-brand dark:text-brand-300 shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F8F5F2] dark:bg-white/[0.04] border border-[#E9E1E3] dark:border-white/[0.06]">
+                    <div className="p-2 rounded-xl bg-white dark:bg-[#800020]/30 text-[#800020] dark:text-[#D4AF37] border border-[#E9E1E3] dark:border-transparent shrink-0 mt-0.5">
                       <Clock className="h-4 w-4" />
                     </div>
                     <div className="min-w-0 space-y-0.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E636B] dark:text-slate-400 block">
                         Opening Hours
                       </span>
-                      <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+                      <p className="text-xs sm:text-sm font-medium text-[#292329] dark:text-slate-200">
                         {CAMPUS_LOCATION.openingHours}
                       </p>
-                      <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 block">
+                      <span className="text-[11px] font-semibold text-[#800020] dark:text-[#D4AF37] block">
                         {CAMPUS_LOCATION.openingHoursNote}
                       </span>
                     </div>
@@ -209,7 +209,7 @@ export default function CampusLocationSection() {
                   rel="noopener noreferrer"
                   className="btn-primary w-full min-h-[48px] py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-sm font-bold touch-manipulation group"
                 >
-                  <Navigation className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <Navigation className="h-4 w-4 text-[#F5DC84] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   <span>Get Directions</span>
                 </a>
 
@@ -217,9 +217,9 @@ export default function CampusLocationSection() {
                   href={GOOGLE_MAPS_PLACE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost w-full min-h-[44px] py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold touch-manipulation"
+                  className="btn-secondary w-full min-h-[44px] py-2.5 px-5 rounded-2xl flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold touch-manipulation"
                 >
-                  <ExternalLink className="h-3.5 w-3.5 text-brand dark:text-brand-300" />
+                  <ExternalLink className="h-3.5 w-3.5 text-[#800020] dark:text-[#D4AF37]" />
                   <span>Open Exact Pin in Google Maps</span>
                 </a>
               </div>
