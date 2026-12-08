@@ -113,7 +113,7 @@ export default function Services() {
   );
 
   return (
-    <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#060912] transition-colors relative overflow-hidden">
+    <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#140A0E] transition-colors relative overflow-hidden">
       {/* Ambient background decoration */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-brand-900/10 dark:bg-brand-950/20 blur-[130px] rounded-full pointer-events-none -z-10" />
 

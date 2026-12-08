@@ -131,7 +131,7 @@ export default function Courses() {
     sortBy !== 'featured';
 
   return (
-    <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#060912] transition-colors relative overflow-hidden">
+    <div className="w-full flex-grow pt-24 sm:pt-28 bg-white dark:bg-[#140A0E] transition-colors relative overflow-hidden">
       {/* Ambient background decoration */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-brand-900/10 dark:bg-brand-950/20 blur-[130px] rounded-full pointer-events-none -z-10" />
 
@@ -492,7 +492,7 @@ export default function Courses() {
           <div className="space-y-8" id="course-offers">
             
             {/* Combo Banner Intro */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-950 via-[#0d1326] to-slate-950 text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl border border-slate-800/80">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#5C0017] via-[#800020] to-[#5C0017] text-white p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl border border-[#D4AF37]/25">
               <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-brand/20 blur-3xl pointer-events-none" />
               <div className="space-y-2 text-center md:text-left relative z-10">
                 <span className="text-xs font-bold text-amber-300 uppercase tracking-widest flex items-center gap-1.5 justify-center md:justify-start">
