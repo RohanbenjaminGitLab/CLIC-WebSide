@@ -148,6 +148,11 @@ export default function CampusGallery() {
     }
   };
 
+  const handleImageSelect = useCallback((index) => {
+    setLightboxLoading(true);
+    setLightboxIndex(index);
+  }, []);
+
   // Modal navigation
   const handlePrev = useCallback((e) => {
     if (e) e.stopPropagation();
@@ -308,10 +313,7 @@ export default function CampusGallery() {
                   key={image.id || idx}
                   image={image}
                   index={idx}
-                  onSelect={(i) => {
-                    setLightboxLoading(true);
-                    setLightboxIndex(i);
-                  }}
+                  onSelect={handleImageSelect}
                 />
               ))}
             </motion.div>

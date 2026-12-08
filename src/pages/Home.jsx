@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence, useInView, useMotionValue, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import {
   ArrowRight,
   ArrowLeft,
@@ -22,15 +22,16 @@ import CampusLocationSection from '../components/CampusLocationSection';
 
 // Animated counter hook
 function useCounter(target, duration = 2000) {
-  const [count, setCount] = useState(0);
+  const initialValue = target.replace(/\D/g, '') ? 0 : target;
+  const [count, setCount] = useState(initialValue);
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
 
   useEffect(() => {
     if (!inView) return;
     let start = 0;
-    const end = parseInt(target.replace(/\D/g, ''));
-    if (isNaN(end)) { setCount(target); return; }
+    const end = parseInt(target.replace(/\D/g, ''), 10);
+    if (isNaN(end)) return;
     const step = Math.ceil(end / (duration / 16));
     const timer = setInterval(() => {
       start += step;

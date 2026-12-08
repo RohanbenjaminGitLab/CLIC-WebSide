@@ -18,7 +18,9 @@ const GOOGLE_MAPS_EMBED_URL = CAMPUS_LOCATION.googleMapsEmbedUrl;
 
 export default function CampusLocationSection() {
   const sectionRef = useRef(null);
-  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const [shouldLoadMap, setShouldLoadMap] = useState(
+    () => typeof IntersectionObserver === 'undefined'
+  );
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapError, setMapError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
@@ -28,10 +30,7 @@ export default function CampusLocationSection() {
     const el = sectionRef.current;
     if (!el || shouldLoadMap) return;
 
-    if (typeof IntersectionObserver === 'undefined') {
-      setShouldLoadMap(true);
-      return;
-    }
+    if (typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
       (entries) => {

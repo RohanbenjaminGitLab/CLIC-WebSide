@@ -6,20 +6,24 @@ import { staffMembers } from '../data/staffData';
 
 // Reusable Staff Photo Lightbox Modal
 function StaffPhotoPreview({ selectedStaff, onClose }) {
+  if (!selectedStaff) return null;
+
+  return (
+    <StaffPhotoPreviewContent
+      key={selectedStaff.id}
+      selectedStaff={selectedStaff}
+      onClose={onClose}
+    />
+  );
+}
+
+function StaffPhotoPreviewContent({ selectedStaff, onClose }) {
   const [imageLoading, setImageLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
-  const [imgSrc, setImgSrc] = useState('');
+  const [imgSrc, setImgSrc] = useState(
+    () => selectedStaff.currentImage || selectedStaff.image || selectedStaff.fallbackImage
+  );
   const imgRef = useRef(null);
-
-  // Synchronize imgSrc when selectedStaff changes
-  useEffect(() => {
-    if (selectedStaff) {
-      const initialSrc = selectedStaff.currentImage || selectedStaff.image || selectedStaff.fallbackImage;
-      setImgSrc(initialSrc);
-      setImageLoading(true);
-      setImageError(false);
-    }
-  }, [selectedStaff]);
 
   // Handle cached image: if already loaded in browser memory, onLoad might not fire
   useEffect(() => {
@@ -48,8 +52,6 @@ function StaffPhotoPreview({ selectedStaff, onClose }) {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [selectedStaff, onClose]);
-
-  if (!selectedStaff) return null;
 
   const handleImageLoad = () => {
     setImageLoading(false);

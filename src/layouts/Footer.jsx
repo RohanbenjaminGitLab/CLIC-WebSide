@@ -156,7 +156,7 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-6">
             <Link to="/" className="flex items-center gap-3 group w-max">
               <div className="bg-white p-1.5 rounded-2xl shadow-lg shadow-black/20 group-hover:scale-105 transition-all duration-300 border border-[#D4AF37]/50">
-                <img src="/clic-campus-logo.webp" alt="Official CLIC Campus logo" width="48" height="48" className="h-12 w-12 object-contain rounded-xl" />
+                <img src="/clic-campus-logo.webp" alt="Official CLIC Campus logo" width="48" height="48" loading="lazy" decoding="async" className="h-12 w-12 object-contain rounded-xl" />
               </div>
               <div>
                 <span className="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-[#F5DC84] transition-colors">
